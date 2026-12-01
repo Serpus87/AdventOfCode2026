@@ -67,7 +67,7 @@ namespace AdventOfCode2026.Day1;
 /// 
 /// To begin, get your puzzle input.
 /// 
-/// Answer: 
+/// Answer: 183804900
 ///  
 /// 
 /// You can also[Share] this puzzle.
@@ -81,6 +81,6 @@ public static class Day1
 
         var part1Solution = Part1.GetSolution(ids);
 
-        Console.WriteLine($"Day 1 - Part 1 - Solution: {part1Solution}");
+        Console.WriteLine($"Day 1 - Part 1 - Solution: {part1Solution}"); 
     }
 }
