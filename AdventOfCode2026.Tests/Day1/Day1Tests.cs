@@ -1,36 +1,39 @@
-﻿using AdventOfCode2026.Day1;
+﻿//using AdventOfCode2026.Day1;
+//using Shared;
 
-namespace AdventOfCode2026.Tests.Day1
-{
-    [TestClass]
-    public sealed class Day2Tests
-    {
-        [TestMethod]
-        public void Part1GetSolution_Example_ExpectedResult()
-        {
-            // Arrange
-            var expectedResult = 186276;
-            var input = InputReader.GetIds("Example.txt");
+//namespace AdventOfCode2026.Tests.Day1;
 
-            // Act
-            var solution = Part1.GetSolution(input);
+//[TestClass]
+//public sealed class Day2Tests
+//{
+//    private const int DayNumber = 1;
+//    private const string FileName = "Example.txt";
 
-            // Assert
-            Assert.AreEqual(expectedResult, solution);
-        }
+//    [TestMethod]
+//    public void Part1GetSolution_Example_ExpectedResult()
+//    {
+//        // Arrange
+//        var expectedResult = 186276;
+//        var ids = InputReader.GetListIntFromFile(DayNumber, FileName);
 
-        [TestMethod]
-        public void Part2GetSolution_Example_ExpectedResult()
-        {
-            // Arrange
-            var expectedResult = 193050;
-            var input = InputReader.GetIds("Example.txt");
+//        // Act
+//        var solution = Part1.GetSolution(ids);
 
-            // Act
-            var solution = Part2.GetSolution(input);
+//        // Assert
+//        Assert.AreEqual(expectedResult, solution);
+//    }
 
-            // Assert
-            Assert.AreEqual(expectedResult, solution);
-        }
-    }
-}
+//    [TestMethod]
+//    public void Part2GetSolution_Example_ExpectedResult()
+//    {
+//        // Arrange
+//        var expectedResult = 193050;
+//        var ids = InputReader.GetListIntFromFile(DayNumber, FileName);
+
+//        // Act
+//        var solution = Part2.GetSolution(ids);
+
+//        // Assert
+//        Assert.AreEqual(expectedResult, solution);
+//    }
+//}

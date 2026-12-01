@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="Shared/Shared.csproj" Id="a3d688ef-5c59-4ec7-a6dc-f34c979038bd" />
     <Project Path="src/AdventOfCode2026.csproj" />
   </Folder>
   <Folder Name="/tests/">

@@ -7,6 +7,7 @@ using System.Numerics;
 using System.Reflection;
 using System.Security.Principal;
 using System.Text;
+using Shared;
 
 namespace AdventOfCode2026.Day1;
 
@@ -98,7 +99,8 @@ public static class Day1
     public static void GetSolution()
     {
         // read file
-        var ids = InputReader.GetIds("PuzzleInput.txt");
+        var old = InputReader.GetIds("PuzzleInput.txt");
+        var ids = Shared.InputReader.GetListIntFromFile(1, "PuzzleInput.txt");
 
         var part1Solution = Part1.GetSolution(ids);
 
