@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Drawing;
 using System.Numerics;
 using System.Reflection;
 using System.Security.Principal;
@@ -81,11 +82,14 @@ namespace AdventOfCode2026.Day1;
 /// 
 /// Analyze your list of IDs again. What do you get if you multiply together the three IDs which appear least often?
 /// 
-/// Answer: 
+/// Answer: 205555632
 /// 
 /// 
+/// Both parts of this puzzle are complete! They provide two gold stars: **
 /// 
-/// Although it hasn't changed, you can still get your puzzle input.
+/// At this point, you should return to your Advent calendar and try another puzzle.
+/// 
+/// If you still want to see it, you can get your puzzle input.
 /// 
 /// You can also[Share] this puzzle.
 /// </summary>
