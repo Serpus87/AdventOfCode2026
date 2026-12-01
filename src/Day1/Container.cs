@@ -4,7 +4,7 @@ using System.Text;
 
 namespace AdventOfCode2026.Day1;
 
-internal class Container
+public class Container
 {
     public int Id { get; private init; }
     public int Count { get; private set; }

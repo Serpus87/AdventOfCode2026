@@ -2,7 +2,8 @@
   <Folder Name="/src/">
     <Project Path="src/AdventOfCode2026.csproj" />
   </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/AdventOfCode2026.Tests.csproj" Id="0d1806be-7e74-427d-9b9c-57653b068295" />
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/Solution Items/">
+    <Project Path="AdventOfCode2026.Tests/AdventOfCode2026.Tests.csproj" Id="ed4ce71d-2337-4eb9-b5b7-ae65d18598f8" />
   </Folder>
 </Solution>

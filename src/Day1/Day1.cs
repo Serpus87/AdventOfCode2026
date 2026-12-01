@@ -77,7 +77,7 @@ public static class Day1
     public static void GetSolution()
     {
         // read file
-        var ids = InputReader.GetIds("Example.txt");
+        var ids = InputReader.GetIds("PuzzleInput.txt");
 
         var part1Solution = Part1.GetSolution(ids);
 
