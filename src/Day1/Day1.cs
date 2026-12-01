@@ -99,7 +99,7 @@ public static class Day1
     public static void GetSolution()
     {
         // read file
-        var old = InputReader.GetIds("PuzzleInput.txt");
+        //var old = InputReader.GetIds("PuzzleInput.txt");
         var ids = Shared.InputReader.GetListIntFromFile(1, "PuzzleInput.txt");
 
         var part1Solution = Part1.GetSolution(ids);
