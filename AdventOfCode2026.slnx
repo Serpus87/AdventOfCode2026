@@ -1,8 +1,8 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="AdventOfCode2026/AdventOfCode2026.csproj" />
+    <Project Path="src/AdventOfCode2026.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="Tests/AdventOfCode2026.Tests.csproj" Id="0d1806be-7e74-427d-9b9c-57653b068295" />
+    <Project Path="tests/AdventOfCode2026.Tests.csproj" Id="0d1806be-7e74-427d-9b9c-57653b068295" />
   </Folder>
 </Solution>
