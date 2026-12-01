@@ -3,7 +3,7 @@
 namespace AdventOfCode2026.Tests.Day1
 {
     [TestClass]
-    public sealed class Day1Tests
+    public sealed class Day2Tests
     {
         [TestMethod]
         public void Part1GetSolution_Example_ExpectedResult()
