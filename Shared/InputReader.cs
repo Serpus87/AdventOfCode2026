@@ -33,4 +33,24 @@ public static class InputReader
 
         return chars;
     }
+
+    public static char[,] GetCharStructFromFile(string path)
+    {
+        var lines = File.ReadAllLines(path);
+
+        var numberOfRows = lines.Length;
+        var numberOfColumns = lines[0].Length;
+
+        var charStruct = new char[numberOfRows, numberOfColumns];
+
+        for (int row = 0; row < numberOfRows; row++)
+        {
+            for (int column = 0; column < numberOfColumns; column++)
+            {
+                charStruct[row, column] = lines[row][column]; 
+            }
+        }
+
+        return charStruct;
+    }
 }

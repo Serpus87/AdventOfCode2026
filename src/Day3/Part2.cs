@@ -7,7 +7,7 @@ namespace AdventOfCode2026.Day3;
 
 public static class Part2
 {
-    public static int GetSolution()
+    public static int GetSolution(char[,] map)
     {
         return 0;
     }
