@@ -22,7 +22,7 @@ public sealed class Day3Tests
     public void Part1GetSolution_Example_ExpectedResult(int exampleNumber, int expectedResult)
     {
         // Arrange
-        var input = Shared.InputReader.GetCharStructFromFile($"Day{DayNumber}\\Examples\\Example{exampleNumber}.txt");
+        var input = Shared.InputReader.GetCharStructFromFile($"Day{DayNumber}\\Examples\\Part1\\Example{exampleNumber}.txt");
 
         // Act
         var solution = Part1.GetSolution(input);
@@ -32,11 +32,18 @@ public sealed class Day3Tests
     }
 
     [TestMethod]
-    public void Part2GetSolution_Example_ExpectedResult()
+    [DataRow(1, 1)]
+    [DataRow(2, 1)]
+    [DataRow(3, 1)]
+    [DataRow(4, 1)]
+    [DataRow(5, 2)]
+    [DataRow(6, 2)]
+    [DataRow(7, 2)]
+    [DataRow(8, 2)]
+    public void Part2GetSolution_Example_ExpectedResult(int exampleNumber, int expectedResult)
     {
         // Arrange
-        var input = Shared.InputReader.GetCharStructFromFile($"Day{DayNumber}\\Examples\\Example1.txt");
-        var expectedResult = 0;
+        var input = Shared.InputReader.GetCharStructFromFile($"Day{DayNumber}\\Examples\\Part1\\Example{exampleNumber}.txt");
 
         // Act
         var solution = Part2.GetSolution(input);
