@@ -1,11 +1,11 @@
-﻿using AdventOfCode2026.Day4;
+﻿using AdventOfCode2026.Day10;
 
-namespace AdventOfCode2026.Tests.Day4;
+namespace AdventOfCode2026.Tests.Day10;
 
 [TestClass]
-public sealed class Day4Tests
+public sealed class Day10Tests
 {
-    private const int DayNumber = 4;
+    private const int DayNumber = 10;
     private const string FileName = "Example.txt";
 
     [TestMethod]
