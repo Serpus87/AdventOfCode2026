@@ -9,8 +9,10 @@ public static class Part2
 {
     public static int GetSolution(char[,] map)
     {
-        var solution = MapService.CountRotatedSquares(map);
+        var squaresCount = MapService.CountSquares(map);
+        var rotatedSquaresCount = MapService.CountRotatedSquares(map);
 
+        var solution = squaresCount + rotatedSquaresCount;
         return solution;
     }
 }
