@@ -9,7 +9,7 @@ public static class Part1
 {
     public static int GetSolution(char[,] map) 
     {
-        var solution = MapService.CountSquares(map);
+        var solution = MapService.CountSquareTrees(map);
 
         return solution;
     }

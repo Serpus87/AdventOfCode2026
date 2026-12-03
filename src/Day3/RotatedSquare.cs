@@ -5,14 +5,14 @@ using Shared;
 
 namespace AdventOfCode2026.Day3;
 
-public class RotatedCoordinates
+public class RotatedSquare
 {
     public Coordinate Coordinate1 { get; init; }
     public Coordinate Coordinate2 { get; init; }
     public Coordinate Coordinate3 { get; init; }
     public Coordinate Coordinate4 { get; init; }
 
-    public RotatedCoordinates(Coordinate coordinate1, Coordinate coordinate2, Coordinate coordinate3, Coordinate coordinate4)
+    public RotatedSquare(Coordinate coordinate1, Coordinate coordinate2, Coordinate coordinate3, Coordinate coordinate4)
     {
         Coordinate1 = coordinate1;
         Coordinate2 = coordinate2;

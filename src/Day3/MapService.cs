@@ -10,7 +10,7 @@ public static class MapService
 {
     private const char Tree = '#';
 
-    public static int CountSquares(char[,] map)
+    public static int CountSquareTrees(char[,] map)
     {
         int count = 0;
         var numberOfRows = map.GetLength(0);
@@ -25,9 +25,9 @@ public static class MapService
 
                 for (int squareSize = 1; squareSize < maxSquareSize; squareSize++)
                 {
-                    var isSquare = IsSquare(map, startingRow, startingColumn, squareSize);
+                    var hasSquareTrees = HasSquareTrees(map, startingRow, startingColumn, squareSize);
 
-                    if (isSquare)
+                    if (hasSquareTrees)
                     {
                         count++;
                     }
@@ -38,7 +38,7 @@ public static class MapService
         return count;
     }
 
-    public static int CountRotatedSquares(char[,] map)
+    public static int CountRotatedSquareTrees(char[,] map)
     {
         int count = 0;
         var numberOfRows = map.GetLength(0);
@@ -53,13 +53,13 @@ public static class MapService
                     continue;
                 }
 
-                var rotatedCoordinatesList = GetRotatedCoordinatesList(map, startingRow, startingColumn);
+                var rotatedSquares = GetRotatedSquares(map, startingRow, startingColumn);
 
-                foreach (var rotatedCoordinates in rotatedCoordinatesList)
+                foreach (var rotatedSquare in rotatedSquares)
                 {
-                    var isRotatedSquare = IsRotatedSquare(map, rotatedCoordinates);
+                    var hasRotatedSquareTrees = HasRotatedSquareTrees(map, rotatedSquare);
 
-                    if (isRotatedSquare)
+                    if (hasRotatedSquareTrees)
                     {
                         count++;
                     }
@@ -71,7 +71,7 @@ public static class MapService
         return count;
     }
 
-    private static bool IsSquare(char[,] map, int row, int column, int squareSize)
+    private static bool HasSquareTrees(char[,] map, int row, int column, int squareSize)
     {
         var isCoordinate1Tree = map[row, column] == Tree;
         var isCoordinate2Tree = map[row + squareSize, column] == Tree;
@@ -81,7 +81,7 @@ public static class MapService
         return isCoordinate1Tree && isCoordinate2Tree && isCoordinate3Tree && isCoordinate4Tree;
     }
 
-    private static bool IsRotatedSquare(char[,] map, RotatedCoordinates rotatedCoordinates)
+    private static bool HasRotatedSquareTrees(char[,] map, RotatedSquare rotatedCoordinates)
     {
         var isCoordinate1Tree = map[rotatedCoordinates.Coordinate1.Row, rotatedCoordinates.Coordinate1.Column] == Tree;
         var isCoordinate2Tree = map[rotatedCoordinates.Coordinate2.Row, rotatedCoordinates.Coordinate2.Column] == Tree;
@@ -91,11 +91,11 @@ public static class MapService
         return isCoordinate1Tree && isCoordinate2Tree && isCoordinate3Tree && isCoordinate4Tree;
     }
 
-    private static List<RotatedCoordinates> GetRotatedCoordinatesList(char[,] map, int startingRow, int startingColumn)
+    private static List<RotatedSquare> GetRotatedSquares(char[,] map, int startingRow, int startingColumn)
     {
-        var result = new List<RotatedCoordinates>();
+        var result = new List<RotatedSquare>();
 
-        var numberOfRows = map.GetLength(0);
+        var numberOfRows = map.GetLength(0); // todo maybe create a map class with numberOfRows and numberOfColumns properties
         var numberOfColumns = map.GetLength(1);
 
         var maxRowDistance = numberOfRows - startingRow;
@@ -107,10 +107,10 @@ public static class MapService
             {
                 var coordinate1 = new Coordinate(startingRow, startingColumn);
                 var coordinate2 = new Coordinate(startingRow + rowAddition, startingColumn + columnAddition);
-                var coordinate3 = new Coordinate(coordinate2.Row + rowAddition, coordinate2.Column - columnAddition);
+                var coordinate3 = new Coordinate(coordinate2.Row + columnAddition, coordinate2.Column - rowAddition);
                 var coordinate4 = new Coordinate(coordinate3.Row - rowAddition, coordinate3.Column - columnAddition);
 
-                var rotatedCoordinates = new RotatedCoordinates(coordinate1, coordinate2, coordinate3, coordinate4);
+                var rotatedCoordinates = new RotatedSquare(coordinate1, coordinate2, coordinate3, coordinate4);
 
                 if (rotatedCoordinates.IsValid(map))
                 {
@@ -121,34 +121,4 @@ public static class MapService
 
         return result;
     }
-
-    //private static bool IsRotatedSquare(char[,] map, int row, int column, int squareSize, int rotationSize)
-    //{
-    //    var isCoordinate1Tree = map[row, column] == Tree;
-    //    var isCoordinate2Tree = map[row + squareSize, column - rotationSize] == Tree;
-    //    var isCoordinate3Tree = map[row + rotationSize, column + squareSize] == Tree;
-    //    var isCoordinate4Tree = map[row + squareSize + rotationSize, column + squareSize - rotationSize] == Tree;
-
-    //    return isCoordinate1Tree && isCoordinate2Tree && isCoordinate3Tree && isCoordinate4Tree;
-    //}
-
-    //private static List<int> GetValidRotationSizes(char[,] map, int row, int column, int squareSize)
-    //{
-    //    var validRotationsSizes = new List<int>();
-
-    //    var numberOfRows = map.GetLength(0);
-    //    var numberOfColumns = map.GetLength(1);
-
-    //    for (int rotationSize = 1; rotationSize <= squareSize; rotationSize++)
-    //    {
-    //        if (column - rotationSize < 0 || row + squareSize + rotationSize >= numberOfRows)
-    //        {
-    //            continue;
-    //        }
-
-    //        validRotationsSizes.Add(rotationSize);
-    //    }
-
-    //    return validRotationsSizes;
-    //}
 }

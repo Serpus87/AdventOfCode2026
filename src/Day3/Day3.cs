@@ -3,9 +3,11 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics.Tracing;
 using System.Drawing;
 using System.Numerics;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Security.Principal;
 using System.Text;
@@ -156,13 +158,12 @@ namespace AdventOfCode2026.Day3;
 /// #######
 /// Analyze your map again.Allowing for rotated squares, how many squares does the map contain?
 /// 
-/// Answer: 
+/// Answer: 1110
 /// 
 /// 
 /// 
-/// Although it hasn't changed, you can still get your puzzle input.
-/// 
-/// You can also[Share] this puzzle.
+/// That's the right answer! You are one gold star closer to collecting the present supplies.
+/// You have completed Day 3! You can[Share] this victory or [Return to Your Advent Calendar].
 /// </summary>
 public static class Day3
 {
