@@ -9,6 +9,8 @@ public static class Part1
 {
     public static int GetSolution(char[,] map) 
     {
-        return 0;
+        var solution = MapService.CountSquares(map);
+
+        return solution;
     }
 }
