@@ -1,11 +1,13 @@
 ﻿using AdventOfCode2026.Day1;
 using AdventOfCode2026.Day2;
+using AdventOfCode2026.Day3;
 
 internal class Program
 {
     private static void Main(string[] args)
     {
         //Day1.GetSolution();
-        Day2.GetSolution();
+        //Day2.GetSolution();
+        Day3.GetSolution();
     }
 }

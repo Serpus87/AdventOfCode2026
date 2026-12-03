@@ -7,8 +7,12 @@ namespace AdventOfCode2026.Day3;
 
 public static class Part2
 {
-    public static int GetSolution()
+    public static int GetSolution(char[,] map)
     {
-        return 0;
+        var squaresCount = MapService.CountSquareTrees(map);
+        var rotatedSquaresCount = MapService.CountRotatedSquareTrees(map);
+
+        var solution = squaresCount + rotatedSquaresCount;
+        return solution;
     }
 }
