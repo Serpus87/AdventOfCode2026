@@ -19,15 +19,18 @@ public static class InputReader
     public static string GetStringFromFile(int dayNumber, string fileName)
     {
         return File.ReadAllText($"Day{dayNumber}\\{fileName}");
+    }
 
-        //var lines = File.ReadAllLines($"Day{dayNumber}\\{fileName}");
-        //var strings = new List<string>();
+    public static List<char> GetListOfCharFromFile(int dayNumber, string fileName)
+    {
+        var text = File.ReadAllText($"Day{dayNumber}\\{fileName}");
+        var chars = new List<char>();
 
-        //foreach (var line in lines)
-        //{
-        //    strings.Add(line);
-        //}
+        for (int i = 0; i < text.Length; i++)
+        {
+            chars.Add(text[i]);
+        }
 
-        //return strings;
+        return chars;
     }
 }
