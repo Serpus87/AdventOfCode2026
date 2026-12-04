@@ -8,6 +8,11 @@ public static class BarcodeService
 {
     public static int GetShortestSequenceInstruction(string barcode)
     {
+        if (barcode == "v?v??bbo")
+        {
+            var debug = true;
+        }
+
         var shortestSequenceInstruction = 0;
 
         // get distinct colors from barcode
@@ -28,7 +33,7 @@ public static class BarcodeService
         }
 
         var minimumInstructionLength = distinctColors.Count;
-        while (minimumInstructionLength < barcode.Length)
+        while (minimumInstructionLength <= barcode.Length)
         {
             // get all possible combinations of distinct colors
             var instructionCombinations = GetInstructionCombinations(distinctColors, minimumInstructionLength);
@@ -48,6 +53,8 @@ public static class BarcodeService
             // else get all possible combinations of distinct colors + 1
             minimumInstructionLength++;
         }
+
+        throw new ArgumentException("Solution not found, back to the drawing table...");
 
         return shortestSequenceInstruction;
     }
@@ -97,7 +104,7 @@ public static class BarcodeService
 
         var instructionsToShuffle = GetInstructionsToShuffle(distinctColors, count);
 
-        foreach (var instructionToShuffle in instructionsToShuffle) 
+        foreach (var instructionToShuffle in instructionsToShuffle)
         {
             var shuffledInstructions = GetShuffledInstructions(instructionToShuffle);
             instructionCombinations.AddRange(shuffledInstructions);
@@ -157,7 +164,7 @@ public static class BarcodeService
         }
         if (distinctColors.Count == 2)
         {
-            if (countToFill == 1) 
+            if (countToFill == 1)
             {
                 for (int i = 0; i < distinctColors.Count; i++)
                 {
@@ -178,7 +185,63 @@ public static class BarcodeService
                 stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
                 return stringsToFillTheDumbWay;
             }
-            if (countToFill > 2)
+            if (countToFill == 3)
+            {
+                for (int i = 0; i < distinctColors.Count; i++)
+                {
+                    stringToFillTheDumbWay = new string(distinctColors[i], countToFill);
+                    stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+                }
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+                return stringsToFillTheDumbWay;
+            }
+            if (countToFill == 4)
+            {
+                for (int i = 0; i < distinctColors.Count; i++)
+                {
+                    stringToFillTheDumbWay = new string(distinctColors[i], countToFill);
+                    stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+                }
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[0] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[1] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[1] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                return stringsToFillTheDumbWay;
+            }
+            if (countToFill == 5)
+            {
+                for (int i = 0; i < distinctColors.Count; i++)
+                {
+                    stringToFillTheDumbWay = new string(distinctColors[i], countToFill);
+                    stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+                }
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[0] + distinctColors[0] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[0] + distinctColors[1] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[1] + distinctColors[1] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[1] + distinctColors[1] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                return stringsToFillTheDumbWay;
+            }
+            if (countToFill > 5)
             {
                 throw new ArgumentException("Need to go dumber and deeper");
             }
@@ -202,7 +265,6 @@ public static class BarcodeService
                     stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
                 }
 
-
                 stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1];
                 stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
 
@@ -213,18 +275,610 @@ public static class BarcodeService
                 stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
                 return stringsToFillTheDumbWay;
             }
+            if (countToFill == 3)
+            {
+                for (int i = 0; i < distinctColors.Count; i++)
+                {
+                    stringToFillTheDumbWay = new string(distinctColors[i], countToFill);
+                    stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+                }
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[1] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                return stringsToFillTheDumbWay;
+            }
+            if (countToFill == 4)
+            {
+                for (int i = 0; i < distinctColors.Count; i++)
+                {
+                    stringToFillTheDumbWay = new string(distinctColors[i], countToFill);
+                    stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+                }
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[0] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[1] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[1] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[0] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[2] + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[1] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[1] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[1] + distinctColors[1] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[1] + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[2] + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                return stringsToFillTheDumbWay;
+            }
+            if (countToFill == 5)
+            {
+                for (int i = 0; i < distinctColors.Count; i++)
+                {
+                    stringToFillTheDumbWay = new string(distinctColors[i], countToFill);
+                    stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+                }
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[0] + distinctColors[0] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[0] + distinctColors[1] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[1] + distinctColors[1] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[1] + distinctColors[1] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[0] + distinctColors[1] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[1] + distinctColors[1] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[1] + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[1] + distinctColors[1] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[1] + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[2] + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[2] + distinctColors[2] + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[1] + distinctColors[1] + distinctColors[1] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[1] + distinctColors[1] + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[1] + distinctColors[2] + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[2] + distinctColors[2] + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                return stringsToFillTheDumbWay;
+            }
+            if (countToFill > 5)
+            {
+                throw new ArgumentException("Need to go dumber and deeper");
+            }
+        }
+        if (distinctColors.Count == 4)
+        {
+            if (countToFill == 1)
+            {
+                for (int i = 0; i < distinctColors.Count; i++)
+                {
+                    stringToFillTheDumbWay = new string(distinctColors[i], countToFill);
+                    stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+                }
+                return stringsToFillTheDumbWay;
+            }
+            if (countToFill == 2)
+            {
+                for (int i = 0; i < distinctColors.Count; i++)
+                {
+                    stringToFillTheDumbWay = new string(distinctColors[i], countToFill);
+                    stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+                }
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[2].ToString() + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+                return stringsToFillTheDumbWay;
+            }
+            if (countToFill == 3)
+            {
+                for (int i = 0; i < distinctColors.Count; i++)
+                {
+                    stringToFillTheDumbWay = new string(distinctColors[i], countToFill);
+                    stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+                }
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[3] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[2] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[1] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[1] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[3] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[2] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[2].ToString() + distinctColors[2] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[2].ToString() + distinctColors[3] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                return stringsToFillTheDumbWay;
+            }
+            if (countToFill == 4)
+            {
+                for (int i = 0; i < distinctColors.Count; i++)
+                {
+                    stringToFillTheDumbWay = new string(distinctColors[i], countToFill);
+                    stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+                }
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[0] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[1] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[1] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[1] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[1] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[1] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[3] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[2] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[2] + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[2] + distinctColors[2] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[2] + distinctColors[3] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[3] + distinctColors[3] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[1] + distinctColors[1] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[1] + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[2] + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[1] + distinctColors[1] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[1] + distinctColors[2] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[1] + distinctColors[3] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[2] + distinctColors[2] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[2] + distinctColors[3] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[3] + distinctColors[3] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[2].ToString() + distinctColors[2] + distinctColors[2] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[2].ToString() + distinctColors[2] + distinctColors[3] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[2].ToString() + distinctColors[3] + distinctColors[3] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                return stringsToFillTheDumbWay;
+            }
+            if (countToFill > 4)
+            {
+                throw new ArgumentException("Need to go dumber and deeper");
+            }
+        }
+        if (distinctColors.Count == 5)
+        {
+            if (countToFill == 1)
+            {
+                for (int i = 0; i < distinctColors.Count; i++)
+                {
+                    stringToFillTheDumbWay = new string(distinctColors[i], countToFill);
+                    stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+                }
+                return stringsToFillTheDumbWay;
+            }
+            if (countToFill == 2)
+            {
+                for (int i = 0; i < distinctColors.Count; i++)
+                {
+                    stringToFillTheDumbWay = new string(distinctColors[i], countToFill);
+                    stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+                }
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[2].ToString() + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[2].ToString() + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[3].ToString() + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+                return stringsToFillTheDumbWay;
+            }
+            if (countToFill == 3)
+            {
+                for (int i = 0; i < distinctColors.Count; i++)
+                {
+                    stringToFillTheDumbWay = new string(distinctColors[i], countToFill);
+                    stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+                }
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[3] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[0] + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[4] + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1] + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[2] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[2] + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[3] + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[1] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[2] + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[1] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[3] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[1] + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[4] + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[2] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[2] + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[3] + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[2].ToString() + distinctColors[2] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[2].ToString() + distinctColors[3] + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[2].ToString() + distinctColors[2] + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[2].ToString() + distinctColors[4] + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[2].ToString() + distinctColors[3] + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[3].ToString() + distinctColors[3] + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[3].ToString() + distinctColors[4] + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                return stringsToFillTheDumbWay;
+            }
+            if (countToFill > 3)
+            {
+                throw new ArgumentException("Need to go dumber and deeper");
+            }
+        }
+        if (distinctColors.Count == 6)
+        {
+            if (countToFill == 1)
+            {
+                for (int i = 0; i < distinctColors.Count; i++)
+                {
+                    stringToFillTheDumbWay = new string(distinctColors[i], countToFill);
+                    stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+                }
+                return stringsToFillTheDumbWay;
+            }
+            if (countToFill == 2)
+            {
+                for (int i = 0; i < distinctColors.Count; i++)
+                {
+                    stringToFillTheDumbWay = new string(distinctColors[i], countToFill);
+                    stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+                }
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[1];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[0].ToString() + distinctColors[5];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[2];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[1].ToString() + distinctColors[5];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[2].ToString() + distinctColors[3];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[2].ToString() + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[2].ToString() + distinctColors[5];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[3].ToString() + distinctColors[4];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[3].ToString() + distinctColors[5];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+
+                stringToFillTheDumbWay = distinctColors[4].ToString() + distinctColors[5];
+                stringsToFillTheDumbWay.Add(stringToFillTheDumbWay);
+                return stringsToFillTheDumbWay;
+            }
             if (countToFill > 2)
             {
                 throw new ArgumentException("Need to go dumber and deeper");
             }
         }
-        if (distinctColors.Count == 3)
+        if (distinctColors.Count > 6)
         {
-            throw new ArgumentException("Need to go dumber and deeper");
+            throw new ArgumentOutOfRangeException($"There should not be more than 6 colors; found {distinctColors.Count} distinct colors");
         }
 
         return stringsToFillTheDumbWay;
     }
+
+    //private static List<string> CreateStringsToFill2(List<char> distinctColors, int countToFill)
+    //{
+    //    var stringsToFill = new List<string>();
+    //    var indexes = GetIndexes(distinctColors.Count, countToFill);
+
+    //    foreach (var index in indexes)
+    //    {
+    //        var stringToFill = string.Empty;
+    //        for (int i = 0; i < index.Length; i++)
+    //        {
+    //            stringToFill += distinctColors[index[i]];
+    //        }
+
+    //        stringsToFill.Add(stringToFill);
+    //    }
+
+    //    return stringsToFill;
+    //}
+
+    //private static List<string> GetIndexes(int count, int countToFill)
+    //{
+    //    var indexes = new List<string>();
+    //    var index = new string('0', countToFill);
+
+    //    var maxColumn = countToFill - 1;
+    //    var array = new int[countToFill];
+
+
+    //    for (int column = 0; column < countToFill; column++)
+    //    {
+    //        if (array[column] == array[column + 1] && column < maxColumn)
+    //        {
+    //            column++;
+    //        }
+    //        if (column == maxColumn)
+    //        {
+    //            for (int counter = 0; counter < count; counter++)
+    //            {
+    //                array[column] = array[column] + 1;
+    //                indexes.Add(array.ToString());
+    //            }
+    //            column--;
+    //        }
+
+    //    }
+
+    //    return indexes;
+    //}
 
     private static int Factorial(int count) // todo move to shared (maybe nuget?)
     {
@@ -239,7 +893,7 @@ public static class BarcodeService
 
         var result = 1;
 
-        for (int i = count; i > 0; i--) 
+        for (int i = count; i > 0; i--)
         {
             result *= i;
         }

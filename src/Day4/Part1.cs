@@ -11,9 +11,12 @@ public static class Part1
     {
         var solution = 0;
 
+        var counter = 0;
         foreach (var barcode in barcodes)
         {
             solution += BarcodeService.GetShortestSequenceInstruction(barcode);
+            counter++;
+            Console.WriteLine($"Solved {barcode}: number {counter} of total {barcodes.Count}");
         }
 
         return solution;
