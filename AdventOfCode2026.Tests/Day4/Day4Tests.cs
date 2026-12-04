@@ -46,8 +46,8 @@ public sealed class Day4Tests
     public void Part2GetSolution_Example_ExpectedResult()
     {
         // Arrange
-        var expectedResult = 0;
-        var input = Shared.InputReader.GetListStringFromFile(DayNumber, FileName);
+        var expectedResult = 16;
+        var input = Shared.InputReader.GetListStringFromFile(DayNumber, "Example2.txt");
 
         // Act
         var solution = Part2.GetSolution(input);
