@@ -25,6 +25,8 @@ public static class Part2
         // if isMatch, increase the instrucitons with 1 set of instructions and again match the instructions with barcode.substring(0,instructions.length)
         // if !isMatch change instructions
 
+        // alternatively start with calculating the min/max number of repetitions based on the counts of the colors
+
         return solution;
     }
 }
