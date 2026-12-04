@@ -7,8 +7,15 @@ namespace AdventOfCode2026.Day4;
 
 public static class Part1
 {
-    public static int GetSolution(List<string> input) 
+    public static int GetSolution(List<string> barcodes) 
     {
-        return 0;
+        var solution = 0;
+
+        foreach (var barcode in barcodes)
+        {
+            solution += BarcodeService.GetShortestSequenceInstruction(barcode);
+        }
+
+        return solution;
     }
 }

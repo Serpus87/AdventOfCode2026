@@ -19,10 +19,10 @@ public sealed class Day4Tests
     {
         // Arrange
         var fullExampleInput = Shared.InputReader.GetListStringFromFile(DayNumber, FileName);
-        var testInput = fullExampleInput[lineNumber];
+        var testInput = new List<string> { fullExampleInput[lineNumber] };
 
         // Act
-        var solution = Part1.GetSolution(fullExampleInput);
+        var solution = Part1.GetSolution(testInput);
 
         // Assert
         Assert.AreEqual(expectedResult, solution);
