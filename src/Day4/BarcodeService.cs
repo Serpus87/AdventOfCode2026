@@ -139,7 +139,8 @@ public static class BarcodeService
         var maxNumberOfPossibleInstructionsToShuffle = distinctColors.Count * Factorial(countToFill);
 
         // create strings to fill
-        var stringsToFill = CreateStringsToFillTheDumbWay(distinctColors, countToFill);
+        //var stringsToFill = CreateStringsToFillTheDumbWay(distinctColors, countToFill);
+        var stringsToFill = CreateStringsToFill2(distinctColors, countToFill);
 
         foreach (var stringToFill in stringsToFill)
         {
@@ -831,54 +832,83 @@ public static class BarcodeService
         return stringsToFillTheDumbWay;
     }
 
-    //private static List<string> CreateStringsToFill2(List<char> distinctColors, int countToFill)
-    //{
-    //    var stringsToFill = new List<string>();
-    //    var indexes = GetIndexes(distinctColors.Count, countToFill);
+    private static List<string> CreateStringsToFill2(List<char> distinctColors, int countToFill)
+    {
+        var stringsToFill = new List<string>();
+        var indexes = GetIndexes(distinctColors.Count - 1, countToFill);
 
-    //    foreach (var index in indexes)
-    //    {
-    //        var stringToFill = string.Empty;
-    //        for (int i = 0; i < index.Length; i++)
-    //        {
-    //            stringToFill += distinctColors[index[i]];
-    //        }
+        foreach (var index in indexes)
+        {
+            var stringToFill = string.Empty;
+            for (int i = 0; i < index.Length; i++)
+            {
+                stringToFill += distinctColors[index[i]];
+            }
 
-    //        stringsToFill.Add(stringToFill);
-    //    }
+            stringsToFill.Add(stringToFill);
+        }
 
-    //    return stringsToFill;
-    //}
+        return stringsToFill;
+    }
 
-    //private static List<string> GetIndexes(int count, int countToFill)
-    //{
-    //    var indexes = new List<string>();
-    //    var index = new string('0', countToFill);
+    private static List<int[]> GetIndexes(int maxNumber, int countToFill)
+    {
+        var indexes = new List<int[]>();
+        //var index = new string('0', countToFill);
 
-    //    var maxColumn = countToFill - 1;
-    //    var array = new int[countToFill];
+        var maxColumn = countToFill - 1;
+        var array = new int[countToFill];
+        var oldArray = array;
+        indexes.Add(array);
 
+        var columnNumber = 0;
 
-    //    for (int column = 0; column < countToFill; column++)
-    //    {
-    //        if (array[column] == array[column + 1] && column < maxColumn)
-    //        {
-    //            column++;
-    //        }
-    //        if (column == maxColumn)
-    //        {
-    //            for (int counter = 0; counter < count; counter++)
-    //            {
-    //                array[column] = array[column] + 1;
-    //                indexes.Add(array.ToString());
-    //            }
-    //            column--;
-    //        }
+        while (array[0] < maxNumber)
+        {
+            while (array[columnNumber] < maxNumber)
+            {
+                if ((columnNumber + 1) <= maxColumn && array[columnNumber + 1] <= array[columnNumber])
+                {
+                    columnNumber++;
+                    continue;
+                }
 
-    //    }
+                oldArray = array; // todo extract Clone method
+                array = new int[countToFill];
+                oldArray.CopyTo(array, 0);
 
-    //    return indexes;
-    //}
+                array[columnNumber]++;
+                indexes.Add(array);
+            }
+
+            // reset columns till the end
+            if (columnNumber > 0)
+            {
+                for (int columnToReset = columnNumber; columnToReset <= maxColumn; columnToReset++)
+                {
+                    oldArray = array; // todo extract Clone method
+                    array = new int[countToFill];
+                    oldArray.CopyTo(array, 0);
+
+                    array[columnToReset] = array[columnNumber - 1] + 1;
+                }
+
+                oldArray = array; // todo extract Clone method
+                array = new int[countToFill];
+                oldArray.CopyTo(array, 0);
+
+                array[columnNumber - 1]++;
+                indexes.Add(array);
+            }
+
+            while (columnNumber > 0 && array[columnNumber] == maxNumber)
+            {
+                columnNumber--;
+            }
+        }
+
+        return indexes;
+    }
 
     private static int Factorial(int count) // todo move to shared (maybe nuget?)
     {
