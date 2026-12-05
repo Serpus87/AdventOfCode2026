@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Shared;
+using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -17,6 +18,7 @@ public static class Part1
         foreach (var label in input)
         {
             var button = new Button(label, buttonCounter);
+            buttons.Add(button);
             buttonCounter++;
         }
 
@@ -47,9 +49,17 @@ public static class Part1
         return solution;
     }
 
-    private static List<string> GetCombinationsOfAtMostThreeButtonPresses(int buttonCounter)
+    private static List<int[]> GetCombinationsOfAtMostThreeButtonPresses(int buttonCounter)
     {
-        var combinations = new List<string>();
+        var combinations = new List<int[]>();
+
+        var combinationsWithOneButtonPress = Combinator.GetIndexes(buttonCounter, 1);
+        var combinationsWithTwoButtonPress = Combinator.GetIndexes(buttonCounter, 2);
+        var combinationsWithThreeButtonPress = Combinator.GetIndexes(buttonCounter, 3);
+
+        combinations.AddRange(combinationsWithOneButtonPress);
+        combinations.AddRange(combinationsWithTwoButtonPress);
+        combinations.AddRange(combinationsWithThreeButtonPress);
 
         return combinations;
     }

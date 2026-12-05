@@ -103,9 +103,9 @@ public class Button
     {
         return OperatorCode switch
         {
-            OperatorCode.Append => int.Parse(label.Substring(label.IndexOf('[') + 1, label.Length - 1)),
-            OperatorCode.Multiply => int.Parse(label.Substring(label.IndexOf('*') + 1, label.Length - 1)),
-            OperatorCode.Divide => int.Parse(label.Substring(label.IndexOf('\\') + 1, label.Length - 1)),
+            OperatorCode.Append => int.Parse(label.Substring(label.IndexOf('[') + 1, label.Length - 2)),
+            OperatorCode.Multiply => int.Parse(label.Substring(label.IndexOf('*') + 1, label.Length - 3)),
+            OperatorCode.Divide => int.Parse(label.Substring(label.IndexOf('/') + 1, label.Length - 3)),
             OperatorCode.Replace => null,
             OperatorCode.OctalReplace => null,
             OperatorCode.Remove => null,

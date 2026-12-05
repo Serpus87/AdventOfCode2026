@@ -15,6 +15,15 @@ public class FancyMicrowave
         Display = "0";
     }
 
+    public void PressButtons(int[] buttonIds)
+    {
+        for (int i = 0; i < buttonIds.Length; i++)
+        {
+            var buttonId = int.Parse(buttonIds[i].ToString());
+            PressButton(buttonId);
+        }
+    }
+
     public void PressButtons(string buttonIds)
     {
         for (int i = 0; i < buttonIds.Length; i++)

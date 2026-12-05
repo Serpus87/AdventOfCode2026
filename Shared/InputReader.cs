@@ -60,6 +60,7 @@ public static class InputReader
             {
                 strings.Add(subString);
                 subString = string.Empty;
+                continue;
             }
 
             subString += text[i];
