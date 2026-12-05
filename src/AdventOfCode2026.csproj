@@ -73,6 +73,9 @@
     <None Update="Day3\Examples\Part2\Example8.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Day4\Example2.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Day5\Example.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
