@@ -89,13 +89,13 @@ public static class Day5
     public static void GetSolution()
     {
         // read file
-        //var input = Shared.InputReader.GetListOfCharFromFile(3, "PuzzleInput.txt");
+        var input = Shared.InputReader.GetListOfStringFromLineInFile(5, "PuzzleInput.txt");
 
-        var part1Solution = Part1.GetSolution();
+        var part1Solution = Part1.GetSolution(input);
 
         Console.WriteLine($"Day 5 - Part 1 - Solution: {part1Solution}");
 
-        var part2Solution = Part2.GetSolution();
+        var part2Solution = Part2.GetSolution(input);
 
         Console.WriteLine($"Day 5 - Part 2 - Solution: {part2Solution}");
     }

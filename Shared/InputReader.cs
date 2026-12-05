@@ -48,6 +48,26 @@ public static class InputReader
         return chars;
     }
 
+    public static List<string> GetListOfStringFromLineInFile(int dayNumber, string fileName)
+    {
+        var text = File.ReadAllText($"Day{dayNumber}\\{fileName}");
+        var strings = new List<string>();
+        var subString = string.Empty;
+
+        for (int i = 0; i < text.Length; i++)
+        {
+            if (text[i] == ' ')
+            {
+                strings.Add(subString);
+                subString = string.Empty;
+            }
+
+            subString += text[i];
+        }
+
+        return strings;
+    }
+
     public static char[,] GetCharStructFromFile(string path)
     {
         var lines = File.ReadAllLines(path);

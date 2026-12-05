@@ -6,7 +6,7 @@ namespace AdventOfCode2026.Day5;
 
 public class FancyMicrowave
 {
-    public string Display { get; set; }
+    public string Display { get; private set; }
     public List<Button> Buttons { get; set; }
 
     public FancyMicrowave(List<Button> buttons)
@@ -29,5 +29,10 @@ public class FancyMicrowave
         var button = Buttons.Single(x=>x.Id == buttonId);
 
         Display = button.ApplyOperator(Display);
+    }
+
+    public void Reset()
+    {
+        Display = "0";
     }
 }

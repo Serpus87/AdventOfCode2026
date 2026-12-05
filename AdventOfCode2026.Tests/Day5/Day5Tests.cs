@@ -13,6 +13,7 @@ public sealed class Day5Tests
     {
         // Arrange
         var expectedResult = 0;
+        var input = Shared.InputReader.GetListOfStringFromLineInFile(DayNumber, FileName);
 
         // Act
         var solution = Part1.GetSolution();
