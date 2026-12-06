@@ -33,7 +33,7 @@ public class FancyMicrowave
         }
     }
 
-    private void PressButton(int buttonId)
+    public void PressButton(int buttonId)
     {
         var button = Buttons.Single(x=>x.Id == buttonId);
 
