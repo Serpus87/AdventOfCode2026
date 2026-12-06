@@ -12,10 +12,11 @@ public sealed class Day5Tests
     public void Part1GetSolution_Example_ExpectedResult()
     {
         // Arrange
-        var expectedResult = 0;
+        var expectedResult = 4268;
+        var input = Shared.InputReader.GetListOfStringFromLineInFile(DayNumber, FileName);
 
         // Act
-        var solution = Part1.GetSolution();
+        var solution = Part1.GetSolution(input);
 
         // Assert
         Assert.AreEqual(expectedResult, solution);
@@ -25,10 +26,11 @@ public sealed class Day5Tests
     public void Part2GetSolution_Example_ExpectedResult()
     {
         // Arrange
-        var expectedResult = 0;
+        var expectedResult = 35332647;
+        var input = Shared.InputReader.GetListOfStringFromLineInFile(DayNumber, FileName);
 
         // Act
-        var solution = Part2.GetSolution();
+        var solution = Part2.GetSolution(input);
 
         // Assert
         Assert.AreEqual(expectedResult, solution);
