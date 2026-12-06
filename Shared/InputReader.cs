@@ -66,6 +66,8 @@ public static class InputReader
             subString += text[i];
         }
 
+        strings.Add(subString);
+
         return strings;
     }
 

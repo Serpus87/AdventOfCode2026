@@ -19,7 +19,7 @@ public class FancyMicrowave
     {
         for (int i = 0; i < buttonIds.Length; i++)
         {
-            var buttonId = int.Parse(buttonIds[i].ToString());
+            var buttonId = buttonIds[i];
             PressButton(buttonId);
         }
     }

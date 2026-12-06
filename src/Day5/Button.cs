@@ -90,8 +90,8 @@ public class Button
             return null;
         }
 
-        var firstValue = 0;
-        var secondValue = 0;
+        var firstValue = int.Parse(label.Substring(label.IndexOf('[') + 1, label.IndexOf('-') - label.IndexOf('[') - 1));
+        var secondValue = int.Parse(label.Substring(label.IndexOf('>') + 1, label.IndexOf(']') - label.IndexOf('>') - 1));
 
         return (firstValue, secondValue);
     }

@@ -52,12 +52,11 @@ public static class Part1
     private static List<int[]> GetCombinationsOfAtMostThreeButtonPresses(int buttonCounter)
     {
         var combinations = new List<int[]>();
-
         var maxNumber = buttonCounter - 1;
 
-        var combinationsWithOneButtonPress = Combinator.GetIndexes(maxNumber, 1);
-        var combinationsWithTwoButtonPress = Combinator.GetIndexes(maxNumber, 2);
-        var combinationsWithThreeButtonPress = Combinator.GetIndexes(maxNumber, 3);
+        var combinationsWithOneButtonPress = Combinator.GetAllIndexes(maxNumber, 1);
+        var combinationsWithTwoButtonPress = Combinator.GetAllIndexes(maxNumber, 2);
+        var combinationsWithThreeButtonPress = Combinator.GetAllIndexes(maxNumber, 3);
 
         combinations.AddRange(combinationsWithOneButtonPress);
         combinations.AddRange(combinationsWithTwoButtonPress);
