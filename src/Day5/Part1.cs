@@ -33,7 +33,7 @@ public static class Part1
         foreach (var combination in combinationsOfAtMostThreeButtonPresses)
         {
             microwave.PressButtons(combination);
-            if (!displays.Contains(microwave.Display)) 
+            if (!displays.Contains(microwave.Display))
             {
                 displays.Add(microwave.Display);
             }
@@ -53,9 +53,11 @@ public static class Part1
     {
         var combinations = new List<int[]>();
 
-        var combinationsWithOneButtonPress = Combinator.GetIndexes(buttonCounter, 1);
-        var combinationsWithTwoButtonPress = Combinator.GetIndexes(buttonCounter, 2);
-        var combinationsWithThreeButtonPress = Combinator.GetIndexes(buttonCounter, 3);
+        var maxNumber = buttonCounter - 1;
+
+        var combinationsWithOneButtonPress = Combinator.GetIndexes(maxNumber, 1);
+        var combinationsWithTwoButtonPress = Combinator.GetIndexes(maxNumber, 2);
+        var combinationsWithThreeButtonPress = Combinator.GetIndexes(maxNumber, 3);
 
         combinations.AddRange(combinationsWithOneButtonPress);
         combinations.AddRange(combinationsWithTwoButtonPress);

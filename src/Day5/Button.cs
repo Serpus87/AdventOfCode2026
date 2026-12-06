@@ -30,7 +30,7 @@ public class Button
             OperatorCode.Multiply => (int.Parse(startDisplay) * Numbers!.Value).ToString(),
             OperatorCode.Divide => (int.Parse(startDisplay) / Numbers!.Value).ToString(),
             OperatorCode.Replace => startDisplay.Replace(ReplacementNumbers!.Value.Item1.ToString(), ReplacementNumbers.Value.Item2.ToString()),
-            OperatorCode.OctalReplace => OctalReplace(startDisplay),
+            OperatorCode.OctalReplace => OctalService.OctalReplace(startDisplay),
             OperatorCode.Remove => Remove(startDisplay),
             _ => throw new NotImplementedException()
         };
@@ -46,10 +46,7 @@ public class Button
         return startDisplay.Substring(0, startDisplay.Length - 1);
     }
 
-    private string OctalReplace(string startDisplay)
-    {
-        throw new NotImplementedException();
-    }
+  
 
     private static string Append(string startDisplay, int value)
     {
