@@ -11,6 +11,7 @@ public static class Part2
     public static int GetSolution(List<string> input)
     {
         var solution = 0;
+        return solution; // TODO 
 
         var buttons = new List<Button>();
 
