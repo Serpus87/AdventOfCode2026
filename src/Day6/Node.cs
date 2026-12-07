@@ -64,4 +64,14 @@ public class Node
             LabelCode = LabelCode.Corner;
         }
     }
+
+    internal void AdjustCoordinate(int rowCorrection, int columnCorrection)
+    {
+        Coordinate = new Coordinate(Coordinate!.Row + rowCorrection, Coordinate.Column + columnCorrection);
+    }
+
+    internal void ResetCoordinate()
+    {
+        Coordinate = null;
+    }
 }

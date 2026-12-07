@@ -25,12 +25,12 @@ public static class Part2
 
         for (int cornerNumber = 0; cornerNumber < 4; cornerNumber++)
         {
-            // identify (one of four) corner node (node with only 2 edges), set coordinate (0,0)
-            var cornerNode = nodes.Where(x => x.LabelCode == LabelCode.Corner).ToList()[cornerNumber];
-            cornerNode.SetCoordinate(new Shared.Coordinate(0, 0));
-
             for (int orientationNumber = 0; orientationNumber < 2; orientationNumber++)
             {
+                // identify (one of four) corner node (node with only 2 edges), set coordinate (0,0)
+                var cornerNode = nodes.Where(x => x.LabelCode == LabelCode.Corner).ToList()[cornerNumber];
+                cornerNode.SetCoordinate(new Shared.Coordinate(0, 0));
+
                 GridService.SetupFirstRow(nodes, cornerNumber, orientationNumber);
                 GridService.SetupFirstColumn(nodes, cornerNumber, orientationNumber);
                 GridService.SetupRestOfGrid(nodes);
@@ -43,6 +43,8 @@ public static class Part2
                 {
                     break;
                 }
+
+                GridService.ResetNodes(nodes);
             }
 
             if (areRequirementsMet)
@@ -53,6 +55,6 @@ public static class Part2
 
         var solutionCoordinate = nodes.Single(x => x.Id == idOfInterest).Coordinate;
         var solution = solutionCoordinate.Row.ToString() + "," + solutionCoordinate.Column.ToString();
-        return "0,0";
+        return solution;
     }
 }

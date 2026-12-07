@@ -34,9 +34,9 @@ public sealed class Day6Tests
         {
             new NodeRequirement(1,new Coordinate(11,20)),
             new NodeRequirement(2,new Coordinate(10,22)),
-            new NodeRequirement(3,new Coordinate(12,22)),
+            new NodeRequirement(3,new Coordinate(12,20)),
         };
-        var idOfInterest = 2026;
+        var idOfInterest = 7;
 
         // Act
         var solution = Part2.GetSolution(input, requirements, idOfInterest);

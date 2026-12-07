@@ -145,4 +145,43 @@ public static class GridService
 
         return towardsNodeIds;
     }
+
+    public static void MoveToMeetFirstRequirement(List<Node> nodes, NodeRequirement nodeRequirement)
+    {
+        var currentCoordinate = nodes.Single(x=>x.Id == nodeRequirement.Id);
+
+        var rowCorrection = nodeRequirement.Coordinate.Row - currentCoordinate!.Coordinate.Row;
+        var columnCorrection = nodeRequirement.Coordinate.Column - currentCoordinate!.Coordinate.Column;
+
+        foreach (var node in nodes)
+        {
+            node.AdjustCoordinate(rowCorrection, columnCorrection);
+        }
+    }
+
+    public static bool AreRequirementsMet(List<Node> nodes, List<NodeRequirement> nodeRequirements)
+    {
+        var areRequirementsMet = false;
+
+        foreach (var nodeRequirement in nodeRequirements) 
+        {
+            var node = nodes.Single(x=>x.Id ==  nodeRequirement.Id);
+            areRequirementsMet = node.Coordinate!.Row == nodeRequirement.Coordinate.Row && node.Coordinate.Column == nodeRequirement.Coordinate.Column;
+
+            if (!areRequirementsMet)
+            {
+                break;
+            }
+        }
+
+        return areRequirementsMet;
+    }
+
+    internal static void ResetNodes(List<Node> nodes)
+    {
+        foreach (var node in nodes)
+        {
+            node.ResetCoordinate();
+        }
+    }
 }

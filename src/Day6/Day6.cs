@@ -72,7 +72,7 @@ namespace AdventOfCode2026.Day6;
 /// 
 /// Once the lighting system is correctly positioned, what are the coordinates of the light with ID 2026 ?
 /// 
-/// Answer :
+/// Answer : 32,44
 /// 
 /// 
 /// Although it hasn't changed, you can still get your puzzle input.
