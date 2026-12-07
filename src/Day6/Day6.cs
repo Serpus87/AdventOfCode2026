@@ -84,7 +84,7 @@ public static class Day6
     public static void GetSolution()
     {
         // read file
-        var input = Shared.InputReader.GetListStringFromFile(6, "PuzzleInput.txt");
+        var input = InputReader.GetListStringFromFile(6, "PuzzleInput.txt");
 
         var part1Solution = Part1.GetSolution(input);
 

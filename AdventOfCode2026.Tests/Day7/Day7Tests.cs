@@ -1,4 +1,5 @@
 ﻿using AdventOfCode2026.Day7;
+using Shared;
 
 namespace AdventOfCode2026.Tests.Day7;
 
@@ -12,10 +13,11 @@ public sealed class Day7Tests
     public void Part1GetSolution_Example_ExpectedResult()
     {
         // Arrange
-        var expectedResult = 0;
+        var expectedResult = "10185,13797";
+        var input = InputReader.GetListStringFromFile(DayNumber, FileName);
 
         // Act
-        var solution = Part1.GetSolution();
+        var solution = Part1.GetSolution(input);
 
         // Assert
         Assert.AreEqual(expectedResult, solution);

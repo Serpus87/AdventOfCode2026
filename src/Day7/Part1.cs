@@ -7,8 +7,8 @@ namespace AdventOfCode2026.Day7;
 
 public static class Part1
 {
-    public static int GetSolution() 
+    public static string GetSolution(List<string> input) 
     {
-        return 0;
+        return "0";
     }
 }
