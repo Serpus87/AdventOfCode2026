@@ -96,7 +96,7 @@ namespace AdventOfCode2026.Day4;
 /// 
 /// What is the fewest number of instructions required to reprint the single giant barcode?
 /// 
-/// Answer: 
+/// Answer: 1738
 /// 
 /// 
 /// 

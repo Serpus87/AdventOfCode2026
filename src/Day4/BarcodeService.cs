@@ -55,6 +55,58 @@ public static class BarcodeService
         return shortestSequenceInstruction;
     }
 
+    public static int GetShortestSequenceInstructionV2(string barcode)
+    {
+        // get distinct colors from barcode
+        var distinctColors = GetDistinctColors(barcode);
+
+        var minimumLength = distinctColors.Count;
+        var printedCode = barcode.Substring(0, minimumLength);
+        var remainderBarcode = barcode;
+        var isSolutionFound = false;
+
+        while (!isSolutionFound)
+        {
+            var shouldPrintAgain = true;
+            var lengthToCheck = printedCode.Length < remainderBarcode.Length ? printedCode.Length : remainderBarcode.Length;
+            for (int charIndex = 0; charIndex < lengthToCheck; charIndex++)
+            {
+                if (remainderBarcode[charIndex] == '?')
+                {
+                    continue;
+                }
+                if (printedCode[charIndex] == '?')
+                {
+                    StringBuilder sb = new StringBuilder(printedCode);
+                    sb[charIndex] = remainderBarcode[charIndex];
+                    printedCode = sb.ToString();
+                    continue;
+                }
+                if (printedCode[charIndex] != remainderBarcode[charIndex])
+                {
+                    minimumLength++;
+                    printedCode = barcode.Substring(0, minimumLength);
+                    remainderBarcode = barcode;
+                    shouldPrintAgain = false;
+                    break;
+                }
+            }
+            if (shouldPrintAgain)
+            {
+                if (remainderBarcode.Length < minimumLength)
+                {
+                    isSolutionFound = true;
+                }
+                else
+                {
+                    remainderBarcode = remainderBarcode.Substring(minimumLength, remainderBarcode.Length - minimumLength);
+                }
+            }
+        }
+
+        return minimumLength;
+    }
+
     private static bool IsMatch(string printedBarcode, string barcode)
     {
         for (var i = 0; i < barcode.Length; i++)
