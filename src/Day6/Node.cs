@@ -16,7 +16,7 @@ public class Node
     {
         Id = id;
         Connections = connections;
-        LabelCode = UpdateLabelCode();
+        UpdateLabelCode();
     }
 
     public void SetCoordinate(Coordinate coordinate)
@@ -24,21 +24,44 @@ public class Node
         Coordinate = coordinate;
     }
 
-    public void AddConnection(int otherId)
+    public void UpdateConnections(List<int> otherIds)
     {
-        Connections.Add(otherId);
+        foreach (int otherId in otherIds)
+        {
+            if (!Connections.Contains(otherId))
+            {
+                AddConnection(otherId);
+            }
+        }
     }
 
-    private LabelCode UpdateLabelCode()
+    public void UpdateConnection(int otherId)
+    {
+        if (!Connections.Contains(otherId))
+        {
+            AddConnection(otherId);
+        }
+    }
+
+    private void AddConnection(int otherId)
+    {
+        Connections.Add(otherId);
+        UpdateLabelCode();
+    }
+
+    private void UpdateLabelCode()
     {
         if (Connections.Count == 4)
         {
-            return LabelCode.Central;
+            LabelCode = LabelCode.Central;
         }
         if (Connections.Count == 3)
         {
-            return LabelCode.Side;
+            LabelCode = LabelCode.Side;
         }
-        return LabelCode.Corner;
+        if (Connections.Count < 3)
+        {
+            LabelCode = LabelCode.Corner;
+        }
     }
 }
