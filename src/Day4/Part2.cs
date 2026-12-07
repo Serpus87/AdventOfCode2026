@@ -16,16 +16,7 @@ public static class Part2
             barcode += barcodeLine;
         }
 
-        var solution = 0;
-        //var solution = BarcodeService.GetShortestSequenceInstruction(barcode); // todo make it smarter
-
-        // pseudo approach:
-        // instead of printing the instructions to match the length of the barcode
-        // first match the instructions with barcode.substring(0,instructions.length)
-        // if isMatch, increase the instrucitons with 1 set of instructions and again match the instructions with barcode.substring(0,instructions.length)
-        // if !isMatch change instructions
-
-        // alternatively start with calculating the min/max number of repetitions based on the counts of the colors
+        var solution = BarcodeService.GetShortestSequenceInstructionV2(barcode);
 
         return solution;
     }
