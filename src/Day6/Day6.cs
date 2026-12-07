@@ -1,4 +1,5 @@
 ﻿using AdventOfCode2026.Day1;
+using Shared;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -6,6 +7,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Numerics;
 using System.Reflection;
+using System.Runtime.Intrinsics.X86;
 using System.Security.Principal;
 using System.Text;
 
@@ -49,8 +51,31 @@ namespace AdventOfCode2026.Day6;
 /// 
 /// To begin, get your puzzle input.
 /// 
-/// Answer: 
-///  
+/// Your puzzle answer was 930.
+/// The first half of this puzzle is complete! It provides one gold star: *
+/// 
+/// --- Part Two ---
+/// Based on your analysis, the Elves start to untangle the giant grid of lights and wires.Directly connected lights are all the same distance apart, and the wires neatly form 
+/// squares with lights at the corners.However, they quickly realize a new problem: they don't know the correct orientation for the grid!
+/// 
+/// Fortunately, the lighting system also comes with a method that can be used to set up the grid in exactly the correct orientation by putting the lights with IDs 1, 2, and 3 at 
+/// specific coordinates:
+/// 
+/// The light with ID 1 goes at coordinates 47,30.
+/// The light with ID 2 goes at coordinates 29,59.
+/// The light with ID 3 goes at coordinates 56,35.
+/// After flipping and rotating the grid appropriately to line up those lights at the necessary positions, the lighting system is correctly oriented.
+/// 
+/// In the above example, if you were to instead place the light with ID 1 at 11,20, place the light with ID 2 at 10,22, and place the light with ID 3 at 12,20, then the light 
+/// with ID 7 would end up at coordinates 12,22. (This example uses much smaller coordinates for light IDs 1, 2, and 3 because it unfolds into a much smaller shape than your actual 
+/// input. Your actual input should use the three coordinates in the list above.)
+/// 
+/// Once the lighting system is correctly positioned, what are the coordinates of the light with ID 2026 ?
+/// 
+/// Answer :
+/// 
+/// 
+/// Although it hasn't changed, you can still get your puzzle input.
 /// 
 /// You can also[Share] this puzzle.
 /// </summary>
@@ -65,7 +90,14 @@ public static class Day6
 
         Console.WriteLine($"Day 6 - Part 1 - Solution: {part1Solution}");
 
-        var part2Solution = Part2.GetSolution(input);
+        var requirements = new List<NodeRequirement>
+        {
+            new NodeRequirement(1,new Coordinate(47,30)),
+            new NodeRequirement(2,new Coordinate(29,59)),
+            new NodeRequirement(3,new Coordinate(56,35)),
+        };
+        var idOfInterest = 2026;
+        var part2Solution = Part2.GetSolution(input, requirements, idOfInterest);
 
         Console.WriteLine($"Day 6 - Part 2 - Solution: {part2Solution}");
     }

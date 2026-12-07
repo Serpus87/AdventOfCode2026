@@ -1,4 +1,5 @@
 ﻿using AdventOfCode2026.Day6;
+using Shared;
 
 namespace AdventOfCode2026.Tests.Day6;
 
@@ -26,11 +27,19 @@ public sealed class Day6Tests
     public void Part2GetSolution_Example_ExpectedResult()
     {
         // Arrange
-        var expectedResult = 0;
+        var expectedResult = "12,22";
         var input = Shared.InputReader.GetListStringFromFile(DayNumber, FileName);
 
+        var requirements = new List<NodeRequirement>
+        {
+            new NodeRequirement(1,new Coordinate(11,20)),
+            new NodeRequirement(2,new Coordinate(10,22)),
+            new NodeRequirement(3,new Coordinate(12,22)),
+        };
+        var idOfInterest = 2026;
+
         // Act
-        var solution = Part2.GetSolution(input);
+        var solution = Part2.GetSolution(input, requirements, idOfInterest);
 
         // Assert
         Assert.AreEqual(expectedResult, solution);
