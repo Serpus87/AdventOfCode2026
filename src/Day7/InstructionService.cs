@@ -9,7 +9,7 @@ public static class InstructionService
 {
     public static string GetLabel(string text)
     {
-        return text.Substring(0,text.IndexOf(' '));
+        return text.Substring(0, text.IndexOf(' '));
     }
 
     public static InstructionCode GetInstructionCode(string text)
@@ -51,12 +51,12 @@ public static class InstructionService
             InstructionCode.At => new List<string>(),
             InstructionCode.From => new List<string>()
             {
-                text.Substring(text.IndexOf("from") + 4, text.Length - (text.IndexOf("from") + 4))
+                text.Substring(text.IndexOf("from") + 5, text.Length - (text.IndexOf("from") + 5))
             },
             InstructionCode.Between => new List<string>()
             {
-                text.Substring(text.IndexOf("between") + 6, text.IndexOf("and") - (text.IndexOf("between") + 6)),
-                text.Substring(text.IndexOf("and") + 3, text.Length - (text.IndexOf("and") + 3))
+                text.Substring(text.IndexOf("between") + 8, text.IndexOf(" and") - (text.IndexOf("between") + 8)),
+                text.Substring(text.IndexOf("and") + 4, text.Length - (text.IndexOf("and") + 4))
             },
             _ => throw new ArgumentOutOfRangeException($"unknown InstructionCode {instructionCode}")
         };
@@ -68,26 +68,39 @@ public static class InstructionService
         {
             return new Coordinate(
                 int.Parse(text.Substring(text.IndexOf("+") + 1, text.IndexOf(",") - (text.IndexOf("+") + 1))),
-                int.Parse(text.Substring(text.IndexOf(",") + 2, text.Length - (text.IndexOf(",") + 2)))
+                int.Parse(text.Substring(text.IndexOf(",+") + 2, text.IndexOf(" from") - (text.IndexOf(",+") + 2)))
                 );
         }
         if (text.Count('-') == 2)
         {
             return new Coordinate(
                 -int.Parse(text.Substring(text.IndexOf("-") + 1, text.IndexOf(",") - (text.IndexOf("-") + 1))),
-                -int.Parse(text.Substring(text.IndexOf(",") + 2, text.Length - (text.IndexOf(",") + 2)))
+                -int.Parse(text.Substring(text.IndexOf(",-") + 2, text.IndexOf(" from") - (text.IndexOf(",-") + 2)))
                 );
         }
         if (text.IndexOf('-') < text.IndexOf('+'))
         {
             return new Coordinate(
                  -int.Parse(text.Substring(text.IndexOf("-") + 1, text.IndexOf(",") - (text.IndexOf("-") + 1))),
-                 int.Parse(text.Substring(text.IndexOf(",") + 2, text.Length - (text.IndexOf(",") + 2)))
+                 int.Parse(text.Substring(text.IndexOf("+") + 1, text.IndexOf(" from") - (text.IndexOf("+") + 1)))
                  );
         }
+
+        // temp
+        var firstNumberStartIndex = text.IndexOf("+") + 1;
+        var firstNumberEndIndex = text.IndexOf(",");
+        var firstNumberLength = firstNumberEndIndex - firstNumberStartIndex;
+        var firstNumber = text.Substring(firstNumberStartIndex, firstNumberLength);
+
+        var secondNumberStartIndex = text.IndexOf("-") + 1;
+        var secondNumberEndIndex = text.IndexOf(" from");
+        var secondNumberLength = secondNumberEndIndex - secondNumberStartIndex;
+        var secondNumber = text.Substring(secondNumberStartIndex, secondNumberLength);
+        // temp
+
         return new Coordinate(
                 int.Parse(text.Substring(text.IndexOf("+") + 1, text.IndexOf(",") - (text.IndexOf("+") + 1))),
-                -int.Parse(text.Substring(text.IndexOf(",") + 2, text.Length - (text.IndexOf(",") + 2)))
+                -int.Parse(text.Substring(text.IndexOf("-") + 1, text.IndexOf(" from") - (text.IndexOf("-") + 1)))
                 );
     }
 

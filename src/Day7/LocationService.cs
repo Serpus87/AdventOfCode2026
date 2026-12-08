@@ -9,34 +9,38 @@ public static class LocationService
 {
     public static void FindShovel(List<Location> locations)
     {
-        var locationOfInterest = locations.Single(x=>x.Label == "SHOVEL") ;
+        var locationOfInterest = locations.Single(x => x.Label == "SHOVEL");
         TryResolve(locationOfInterest, locations);
     }
 
+    // wip fix this recursion
     private static void TryResolve(Location locationOfInterest, List<Location> locations)
     {
-        if (locationOfInterest.IsResolved)
-        {
-            return;
-        }
-
         var relatedLocations = GetRelatedLocations(locationOfInterest.Instruction.RelatedLocationLabels, locations);
         var canBeResolved = CanBeResolved(relatedLocations);
 
-        if (canBeResolved) 
+        if (canBeResolved)
         {
             ResolveLocationOfInterest(locationOfInterest, relatedLocations);
             return;
         }
 
-        TryResolve(relatedLocations.First(x=>!x.IsResolved),locations);
+        foreach (var unresolvedLocation in relatedLocations.Where(x => !x.IsResolved))
+        {
+            TryResolve(unresolvedLocation, locations);
+        }
+
+        if (!locationOfInterest.IsResolved)
+        {
+            TryResolve(locationOfInterest, locations);
+        }
     }
 
     private static List<Location> GetRelatedLocations(List<string> relatedLocationLabels, List<Location> locations)
     {
         var relatedLocations = new List<Location>();
 
-        foreach (var relatedLocationLabel in relatedLocationLabels) 
+        foreach (var relatedLocationLabel in relatedLocationLabels)
         {
             var relatedLocation = locations.Single(x => x.Label == relatedLocationLabel);
             relatedLocations.Add(relatedLocation);

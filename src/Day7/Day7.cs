@@ -53,8 +53,22 @@ namespace AdventOfCode2026.Day7;
 /// 
 /// To begin, get your puzzle input.
 /// 
+/// Your puzzle answer was 11864,12266.
+/// The first half of this puzzle is complete! It provides one gold star: *
+/// 
+/// --- Part Two ---
+/// The Elves excitedly locate the shovel under a pile of excellent metamorphic rocks!Unfortunately, there's another problem.
+/// 
+/// As an even further layer of security, the Elves also don't actually know where the barrel of quantum uncertainty was buried.
+/// 
+/// Fortunately, the Elf who gave you the instructions remembers one important detail: they buried it under a giant X.
+/// 
+/// Check your location instructions again.What are the coordinates of the X?
+/// 
 /// Answer: 
 ///  
+/// 
+/// Although it hasn't changed, you can still get your puzzle input.
 /// 
 /// You can also[Share] this puzzle.
 /// </summary>
