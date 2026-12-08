@@ -9,6 +9,17 @@ public static class Part1
 {
     public static string GetSolution(List<string> input) 
     {
-        return "0";
+        var locations = new List<Location>();
+
+        foreach (var instructionText in input) 
+        {
+            locations.Add(new Location(instructionText));
+        }
+
+        LocationService.FindShovel(locations);
+
+        var shovelCoordinate = locations.Single(x => x.Label == "SHOVEL").Coordinate;
+        var solution = shovelCoordinate!.Row + "," + shovelCoordinate.Column;
+        return solution;
     }
 }
