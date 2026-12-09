@@ -23,14 +23,30 @@ public sealed class Day8Tests
     }
 
     [TestMethod]
+    public void Part2GetSolution_ExampleWithoutCorrection_ExpectedResult()
+    {
+        // Arrange
+        var expectedResult = "dceacbed";
+        var input = Shared.InputReader.GetListStringFromFile(DayNumber, FileName);
+        var correction = 0ul;
+
+        // Act
+        var solution = Part2.GetSolution(input, correction);
+
+        // Assert
+        Assert.AreEqual(expectedResult, solution);
+    }
+
+    [TestMethod]
     public void Part2GetSolution_Example_ExpectedResult()
     {
         // Arrange
-        var expectedResult = string.Empty;
+        var expectedResult = "edebcaac";
         var input = Shared.InputReader.GetListStringFromFile(DayNumber, FileName);
+        var correction = 100000000000000ul;
 
         // Act
-        var solution = Part2.GetSolution(input);
+        var solution = Part2.GetSolution(input, correction);
 
         // Assert
         Assert.AreEqual(expectedResult, solution);

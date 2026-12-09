@@ -9,6 +9,7 @@ using System.Runtime.Intrinsics.X86;
 using System.Security.Cryptography;
 using System.Security.Principal;
 using System.Text;
+using System.Threading.Channels;
 
 namespace AdventOfCode2026.Day8;
 
@@ -103,9 +104,29 @@ namespace AdventOfCode2026.Day8;
 /// 
 /// To begin, get your puzzle input.
 /// 
-/// Answer: 
+/// Your puzzle answer was gsqcjhtqgsjhtnct.
 /// 
+/// The first half of this puzzle is complete! It provides one gold star: *
 /// 
+/// --- Part Two ---
+/// The pass facility warden says the pass password word does not pass.The Elves look worried for a moment, but then realize they forgot to tell you about a recent change to the security protocol:
+/// 
+/// You need to add 100000000000000 to the "Password start" value.
+/// 
+/// So, using the same example as before:
+/// 
+/// Seed: abcde
+/// Password start: 60
+/// Password length: 8
+/// The actual password start value you would need to use in this example is 100000000000060. After running the string extension algorithm a bit longer, you can find the correct password in the 
+/// extended string by looking at the 8 letters starting with the 100000000000060th letter: edebcaac.
+/// 
+/// Add 100000000000000 to your password start. What is the new password?
+/// 
+/// Answer: jcqtnsjhtncgsjhq
+///  
+/// 
+/// Although it hasn't changed, you can still get your puzzle input.
 /// 
 /// You can also[Share] this puzzle.
 /// </summary>
@@ -120,7 +141,8 @@ public static class Day8
 
         Console.WriteLine($"Day 8 - Part 1 - Solution: {part1Solution}");
 
-        var part2Solution = Part2.GetSolution(input);
+        var correction = 100000000000000ul;
+        var part2Solution = Part2.GetSolution(input, correction);
 
         Console.WriteLine($"Day 8 - Part 2 - Solution: {part2Solution}");
     }
