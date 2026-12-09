@@ -11,6 +11,7 @@ public class Location
     public Coordinate? Coordinate { get; private set; }
     public Instruction Instruction { get; set; }
     public bool IsResolved { get; private set; }
+    public bool IsResolvable { get; private set; }
 
     public Location(string text)
     {
@@ -24,5 +25,10 @@ public class Location
     {
         Coordinate = coordinate;
         IsResolved = true;
+    }
+
+    public void SetIsResolvable(bool isResolvable)
+    {
+        IsResolvable = isResolvable;
     }
 }

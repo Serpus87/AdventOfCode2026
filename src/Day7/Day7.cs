@@ -83,8 +83,35 @@ public static class Day7
 
         Console.WriteLine($"Day 7 - Part 1 - Solution: {part1Solution}");
 
-        var part2Solution = Part2.GetSolution();
+        var part2Solution = Part2.GetSolution(input);
 
-        Console.WriteLine($"Day 7 - Part 2 - Solution: {part2Solution}");
+        PrintLocations(part2Solution);
+        //Console.WriteLine($"Day 7 - Part 2 - Solution: {part2Solution}");
+    }
+
+    private static void PrintLocations(List<Location> locations)
+    {
+        var firstRow = locations.Min(x => x.Coordinate!.Row);
+        var lastRow = locations.Max(x => x.Coordinate!.Row);
+        var firstColumn = locations.Min(x => x.Coordinate!.Column);
+        var lastColumn = locations.Max(x => x.Coordinate!.Column);
+
+        for (int row = firstRow; row < lastRow; row++)
+        {
+            var stringToPrint = string.Empty;
+            for (int column = firstColumn; column < lastColumn; column++)
+            {
+                if (locations.Any(x => x.Coordinate!.Row == row && x.Coordinate.Column == column))
+                {
+                    stringToPrint += "x";
+                }
+                else
+                {
+                    stringToPrint += ".";
+                }
+            }
+
+            Console.WriteLine(stringToPrint);
+        }
     }
 }

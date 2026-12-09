@@ -13,7 +13,22 @@ public static class LocationService
         TryResolve(locationOfInterest, locations);
     }
 
-    // wip fix this recursion
+    public static void FindAllLocations(List<Location> locations)
+    {
+        DetermineIsResolvable(locations);
+        var resolvableLocations = locations.Where(x => x.IsResolvable).ToList();
+
+        while (resolvableLocations.Any(x => !x.IsResolved))
+        {
+            TryResolve(resolvableLocations.First(x => !x.IsResolved), resolvableLocations);
+        }
+    }
+
+    private static void DetermineIsResolvable(List<Location> locations)
+    {
+        throw new NotImplementedException();
+    }
+
     private static void TryResolve(Location locationOfInterest, List<Location> locations)
     {
         var relatedLocations = GetRelatedLocations(locationOfInterest.Instruction.RelatedLocationLabels, locations);
