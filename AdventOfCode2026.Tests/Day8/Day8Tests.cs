@@ -12,10 +12,11 @@ public sealed class Day8Tests
     public void Part1GetSolution_Example_ExpectedResult()
     {
         // Arrange
-        var expectedResult = 0;
+        var expectedResult = "dceacbed";
+        var input = Shared.InputReader.GetListStringFromFile(DayNumber, FileName);
 
         // Act
-        var solution = Part1.GetSolution();
+        var solution = Part1.GetSolution(input);
 
         // Assert
         Assert.AreEqual(expectedResult, solution);
@@ -25,10 +26,11 @@ public sealed class Day8Tests
     public void Part2GetSolution_Example_ExpectedResult()
     {
         // Arrange
-        var expectedResult = 0;
+        var expectedResult = string.Empty;
+        var input = Shared.InputReader.GetListStringFromFile(DayNumber, FileName);
 
         // Act
-        var solution = Part2.GetSolution();
+        var solution = Part2.GetSolution(input);
 
         // Assert
         Assert.AreEqual(expectedResult, solution);
