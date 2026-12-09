@@ -11,7 +11,7 @@ public class Location
     public Coordinate? Coordinate { get; private set; }
     public Instruction Instruction { get; set; }
     public bool IsResolved { get; private set; }
-    public bool IsResolvable { get; private set; }
+    public bool? IsResolvable { get; private set; } = null;
 
     public Location(string text)
     {
@@ -19,6 +19,7 @@ public class Location
         Label = InstructionService.GetLabel(text);
         Coordinate = Instruction.InstructionCode == InstructionCode.At ? Instruction.InstructionCoordinate : null;
         IsResolved = Coordinate != null;
+        IsResolvable = IsResolved ? true : null;
     }
 
     internal void Resolve(Coordinate coordinate)

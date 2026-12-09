@@ -16,9 +16,10 @@ public static class Part1
             locations.Add(new Location(instructionText));
         }
 
-        LocationService.FindShovel(locations);
+        var labelOfInterest = "SHOVEL";
+        LocationService.FindLocationOfInterest(locations, labelOfInterest);
 
-        var shovelCoordinate = locations.Single(x => x.Label == "SHOVEL").Coordinate;
+        var shovelCoordinate = locations.Single(x => x.Label == labelOfInterest).Coordinate;
         var solution = shovelCoordinate!.Row + "," + shovelCoordinate.Column;
         return solution;
     }
