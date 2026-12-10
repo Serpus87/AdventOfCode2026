@@ -5,6 +5,7 @@ using AdventOfCode2026.Day4;
 using AdventOfCode2026.Day5;
 using AdventOfCode2026.Day6;
 using AdventOfCode2026.Day7;
+using AdventOfCode2026.Day8;
 
 internal class Program
 {
@@ -16,6 +17,7 @@ internal class Program
         //Day4.GetSolution();
         //Day5.GetSolution();
         //Day6.GetSolution();
-        Day7.GetSolution();
+        //Day7.GetSolution();
+        Day8.GetSolution();
     }
 }
