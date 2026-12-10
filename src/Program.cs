@@ -15,9 +15,9 @@ internal class Program
         //Day2.GetSolution();
         //Day3.GetSolution();
         //Day4.GetSolution();
-        //Day5.GetSolution();
+        Day5.GetSolution();
         //Day6.GetSolution();
         //Day7.GetSolution();
-        Day8.GetSolution();
+        //Day8.GetSolution();
     }
 }

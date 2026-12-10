@@ -28,7 +28,7 @@ public class Button
         {
             OperatorCode.Append => Append(startDisplay, Numbers!.Value),
             OperatorCode.Multiply => (int.Parse(startDisplay) * Numbers!.Value).ToString(),
-            OperatorCode.Divide => (int.Parse(startDisplay) / Numbers!.Value).ToString(),
+            OperatorCode.Divide => ((int)Math.Round((decimal)(int.Parse(startDisplay) / Numbers!.Value),MidpointRounding.ToNegativeInfinity)).ToString(),
             OperatorCode.Replace => startDisplay.Replace(ReplacementNumbers!.Value.Item1.ToString(), ReplacementNumbers.Value.Item2.ToString()),
             OperatorCode.OctalReplace => OctalService.OctalReplace(startDisplay),
             OperatorCode.Remove => Remove(startDisplay),
@@ -50,7 +50,7 @@ public class Button
 
     private static string Append(string startDisplay, int value)
     {
-        if (int.Parse(startDisplay) == 0) 
+        if (startDisplay == "0") 
         {
             return value.ToString();
         }
