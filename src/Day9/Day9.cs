@@ -18,9 +18,9 @@ public static class Day9
     public static void GetSolution()
     {
         // read file
-        //var input = Shared.InputReader.GetListOfCharFromFile(3, "PuzzleInput.txt");
+        var input = Shared.InputReader.GetCharStructFromFile($"Day9\\PuzzleInput.txt");
 
-        var part1Solution = Part1.GetSolution();
+        var part1Solution = Part1.GetSolution(input);
 
         Console.WriteLine($"Day 9 - Part 1 - Solution: {part1Solution}");
 
