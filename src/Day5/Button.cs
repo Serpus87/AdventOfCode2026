@@ -36,6 +36,20 @@ public class Button
         };
     }
 
+    public int ApplyOperator(int startDisplay)
+    {
+        return OperatorCode switch
+        {
+            OperatorCode.Append => Append(startDisplay, Numbers!.Value),
+            OperatorCode.Multiply => startDisplay * Numbers!.Value,
+            OperatorCode.Divide => ((int)Math.Round((decimal)(startDisplay / Numbers!.Value), MidpointRounding.ToNegativeInfinity)),
+            OperatorCode.Replace => int.Parse(startDisplay.ToString().Replace(ReplacementNumbers!.Value.Item1.ToString(), ReplacementNumbers.Value.Item2.ToString())),
+            OperatorCode.OctalReplace => OctalService.OctalReplace(startDisplay),
+            OperatorCode.Remove => Remove(startDisplay),
+            _ => throw new NotImplementedException()
+        };
+    }
+
     private static string Remove(string startDisplay)
     {
         if (startDisplay.Length == 1) 
@@ -46,7 +60,15 @@ public class Button
         return startDisplay.Substring(0, startDisplay.Length - 1);
     }
 
-  
+    private static int Remove(int startDisplay)
+    {
+        if (startDisplay < 10)
+        {
+            return 0;
+        }
+
+        return int.Parse(startDisplay.ToString().Substring(0, startDisplay.ToString().Length - 1));
+    }
 
     private static string Append(string startDisplay, int value)
     {
@@ -56,6 +78,16 @@ public class Button
         }
 
         return startDisplay + value.ToString();
+    }
+
+    private static int Append(int startDisplay, int value)
+    {
+        if (startDisplay == 0)
+        {
+            return value;
+        }
+
+        return int.Parse(startDisplay.ToString() + value.ToString());
     }
 
     private static OperatorCode GetOperatorCode(string label)

@@ -22,6 +22,22 @@ public static class OctalService
         return octalReplace;
     }
 
+    public static int OctalReplace(int startDisplay)
+    {
+        var startNumber = startDisplay;
+
+        var firstOctal = GetFirstOctal(startNumber);
+        var remainingNumbers = GetRemainingNumbers(firstOctal);
+
+        var octalReplace = firstOctal.Value.ToString();
+        foreach (var number in remainingNumbers)
+        {
+            octalReplace += number.ToString();
+        }
+
+        return int.Parse(octalReplace);
+    }
+
     private static OctalResult GetFirstOctal(int startNumber)
     {
         var value = 0;
