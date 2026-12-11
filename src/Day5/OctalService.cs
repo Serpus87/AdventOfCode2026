@@ -22,6 +22,22 @@ public static class OctalService
         return octalReplace;
     }
 
+    public static int OctalReplace(int startDisplay)
+    {
+        var startNumber = startDisplay;
+
+        var firstOctal = GetFirstOctal(startNumber);
+        var remainingNumbers = GetRemainingNumbers(firstOctal);
+
+        var octalReplace = firstOctal.Value.ToString();
+        foreach (var number in remainingNumbers)
+        {
+            octalReplace += number.ToString();
+        }
+
+        return int.Parse(octalReplace);
+    }
+
     private static OctalResult GetFirstOctal(int startNumber)
     {
         var value = 0;
@@ -32,7 +48,7 @@ public static class OctalService
         {
             var octalPowered = Math.Pow(8, power);
 
-            if (octalPowered < startNumber)
+            if (octalPowered <= startNumber)
             {
                 power++;
                 continue;
@@ -67,6 +83,6 @@ public static class OctalService
 
     private static int GetOctalValue(int startNumber, int power)
     {
-        return (int)Math.Round(startNumber / Math.Pow(8, power), 0, MidpointRounding.ToZero);
+        return (int)(Math.Round(startNumber / Math.Pow(8, power), MidpointRounding.ToNegativeInfinity));
     }
 }

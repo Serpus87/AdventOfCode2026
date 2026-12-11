@@ -10,9 +10,6 @@ public static class Part2
 {
     public static int GetSolution(List<string> input)
     {
-        var solution = 0;
-        return solution; // TODO 
-
         var buttons = new List<Button>();
 
         var buttonCounter = 0;
@@ -23,76 +20,111 @@ public static class Part2
             buttonCounter++;
         }
 
+        var displays1 = GetDisplaysOriginalAttempt(buttons);
+        var solution1 = displays1.Sum(x => int.Parse(x.Value));
+
+        var displays2 = GetDisplaysNewAttempt(buttons);
+        var solution2 = displays2.Sum(x => int.Parse(x));
+
+        var displays3 = GetDisplaysAsInt(buttons);
+        var solution3 = displays3.Sum();
+
+        return solution3;
+    }
+
+    private static List<int> GetDisplaysAsInt(List<Button> buttons)
+    {
+        var allDisplays = new List<int> { 0 };
+        var displaysToPressButtons = new List<int> { 0 };
+
+        while (displaysToPressButtons.Count > 0)
+        {
+            var newDisplays = new List<int>();
+            foreach (var displayToPressButtons in displaysToPressButtons)
+            {
+                foreach (var button in buttons)
+                {
+                    var display = button.ApplyOperator(displayToPressButtons);
+
+                    if (!allDisplays.Contains(display) && display < 10000)
+                    {
+                        allDisplays.Add(display);
+                        newDisplays.Add(display);
+                    }
+                }
+            }
+            displaysToPressButtons.Clear();
+            displaysToPressButtons.AddRange(newDisplays);
+        }
+
+        return allDisplays;
+    }
+
+    private static List<string> GetDisplaysNewAttempt(List<Button> buttons)
+    {
+        var allDisplays = new List<string> { "0" };
+        var displaysToPressButtons = new List<string> { "0" };
+
+        while (displaysToPressButtons.Count > 0)
+        {
+            var newDisplays = new List<string>();
+            foreach (var displayToPressButtons in displaysToPressButtons)
+            {
+                foreach (var button in buttons)
+                {
+                    var display = button.ApplyOperator(displayToPressButtons);
+
+                    if (!allDisplays.Contains(display) && display.Length <= 4)
+                    {
+                        allDisplays.Add(display);
+                        newDisplays.Add(display);
+                    }
+                }
+            }
+            displaysToPressButtons.Clear();
+            displaysToPressButtons.AddRange(newDisplays);
+        }
+
+        return allDisplays;
+    }
+
+    private static List<Display> GetDisplaysOriginalAttempt(List<Button> buttons)
+    {
         var microwave = new FancyMicrowave(buttons);
+        var initialDisplay = new Display(microwave.Display, buttons);
 
-        var hasNumberFindingStagnated = false;
-        var numberOfButtonPresses = 1;
-        var displays = new List<string> { "0" };
+        var displays = new List<Display> { initialDisplay };
 
-        var numberOfRoundsWithoutNewDisplay = 0;
-        var exceedingCombinations = new List<string>();
-
-        while (!hasNumberFindingStagnated)
+        while (displays.Any(x => x.PressableButtons.Count > 0))
         {
-            // get all combinations of numberOfButtonPresses
-            var combinationsOfButtonPresses = Combinator.GetAllIndexes(buttonCounter - 1, numberOfButtonPresses); // todo make this smarter (e.g. always start with addition; second should never be [bksp]; per column certain options;)
-            var currentDisplaysFound = int.Parse(displays.Count.ToString());
+            var displayToChooseButtonFrom = displays.First(x => x.PressableButtons.Count > 0);
+            microwave.SetDisplay(displayToChooseButtonFrom.Value);
 
-            foreach (var combination in combinationsOfButtonPresses)
+            microwave.PressButton(displayToChooseButtonFrom.PressableButtons[0].Id);
+
+            if (microwave.Display.Length <= 4 && !displays.Select(x => x.Value).Contains(microwave.Display))
             {
-                // todo implement pseudo code:
-                // pseudo code
-                // press buttons one by one
-                // if display exceeds max, add buttons pressed to List of exceedingCombination
-                // skip combinations that start with exceeding combination
-                microwave.Reset();
-
-                var combinationString = string.Empty;
-                var combinationDisplays = new List<string> { microwave.Display.ToString() };
-                foreach (var buttonId in combination)
-                {
-                    microwave.PressButton(buttonId);
-                    combinationString += buttonId;
-
-                    if (combinationDisplays.Contains(microwave.Display))
-                    {
-                        //exceedingCombinations.Add(combinationString);
-                        break;
-                    }
-                    if (microwave.Display.Length > 4)
-                    {
-                        //exceedingCombinations.Add(combinationString);
-                        break;
-                    }
-                    if (!displays.Contains(microwave.Display))
-                    {
-                        displays.Add(microwave.Display);
-                        numberOfRoundsWithoutNewDisplay = 0;
-                    }
-                }
+                displays.Add(new Display(microwave.Display, buttons));
+                //Console.WriteLine($"Display {microwave.Display} obtained by {displayToChooseButtonFrom.Value} {displayToChooseButtonFrom.PressableButtons[0].OperatorCode.ToString()} {displayToChooseButtonFrom.PressableButtons[0].Label}");
             }
 
-            if (displays.Count == currentDisplaysFound)
-            {
-                numberOfRoundsWithoutNewDisplay++;
+            displayToChooseButtonFrom.RemoveButtonById(displayToChooseButtonFrom.PressableButtons[0].Id);
 
-                if (numberOfRoundsWithoutNewDisplay > 0)
-                {
-                    hasNumberFindingStagnated = true;
-                }
-            }
-
-            numberOfButtonPresses++;
+            microwave.Reset();
         }
 
-      
+        ////
+        //foreach (var display in displays.OrderBy(x=>int.Parse(x.Value)))
+        //{
+        //    Console.WriteLine(display.Value);      
+        //}
+        ////
 
-        // sum displays
-        foreach (var display in displays)
+        if (displays.Count != displays.Distinct().ToList().Count)
         {
-            solution += int.Parse(display);
+            throw new ArgumentException("something went wrong");
         }
 
-        return solution;
+        return displays;
     }
 }

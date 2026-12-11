@@ -40,6 +40,11 @@ public class FancyMicrowave
         Display = button.ApplyOperator(Display);
     }
 
+    public void SetDisplay(string display)
+    {
+        Display = display;
+    }
+
     public void Reset()
     {
         Display = "0";

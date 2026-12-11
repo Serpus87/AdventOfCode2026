@@ -28,8 +28,22 @@ public class Button
         {
             OperatorCode.Append => Append(startDisplay, Numbers!.Value),
             OperatorCode.Multiply => (int.Parse(startDisplay) * Numbers!.Value).ToString(),
-            OperatorCode.Divide => (int.Parse(startDisplay) / Numbers!.Value).ToString(),
+            OperatorCode.Divide => ((int)Math.Round((decimal)(int.Parse(startDisplay) / Numbers!.Value),MidpointRounding.ToNegativeInfinity)).ToString(),
             OperatorCode.Replace => startDisplay.Replace(ReplacementNumbers!.Value.Item1.ToString(), ReplacementNumbers.Value.Item2.ToString()),
+            OperatorCode.OctalReplace => OctalService.OctalReplace(startDisplay),
+            OperatorCode.Remove => Remove(startDisplay),
+            _ => throw new NotImplementedException()
+        };
+    }
+
+    public int ApplyOperator(int startDisplay)
+    {
+        return OperatorCode switch
+        {
+            OperatorCode.Append => Append(startDisplay, Numbers!.Value),
+            OperatorCode.Multiply => startDisplay * Numbers!.Value,
+            OperatorCode.Divide => ((int)Math.Round((decimal)(startDisplay / Numbers!.Value), MidpointRounding.ToNegativeInfinity)),
+            OperatorCode.Replace => int.Parse(startDisplay.ToString().Replace(ReplacementNumbers!.Value.Item1.ToString(), ReplacementNumbers.Value.Item2.ToString())),
             OperatorCode.OctalReplace => OctalService.OctalReplace(startDisplay),
             OperatorCode.Remove => Remove(startDisplay),
             _ => throw new NotImplementedException()
@@ -46,16 +60,34 @@ public class Button
         return startDisplay.Substring(0, startDisplay.Length - 1);
     }
 
-  
+    private static int Remove(int startDisplay)
+    {
+        if (startDisplay < 10)
+        {
+            return 0;
+        }
+
+        return int.Parse(startDisplay.ToString().Substring(0, startDisplay.ToString().Length - 1));
+    }
 
     private static string Append(string startDisplay, int value)
     {
-        if (int.Parse(startDisplay) == 0) 
+        if (startDisplay == "0") 
         {
             return value.ToString();
         }
 
         return startDisplay + value.ToString();
+    }
+
+    private static int Append(int startDisplay, int value)
+    {
+        if (startDisplay == 0)
+        {
+            return value;
+        }
+
+        return int.Parse(startDisplay.ToString() + value.ToString());
     }
 
     private static OperatorCode GetOperatorCode(string label)
