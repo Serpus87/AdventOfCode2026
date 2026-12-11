@@ -48,7 +48,7 @@ public static class OctalService
         {
             var octalPowered = Math.Pow(8, power);
 
-            if (octalPowered < startNumber)
+            if (octalPowered <= startNumber)
             {
                 power++;
                 continue;
@@ -83,6 +83,6 @@ public static class OctalService
 
     private static int GetOctalValue(int startNumber, int power)
     {
-        return (int)Math.Round(startNumber / Math.Pow(8, power), 0, MidpointRounding.ToZero);
+        return (int)(Math.Round(startNumber / Math.Pow(8, power), MidpointRounding.ToNegativeInfinity));
     }
 }

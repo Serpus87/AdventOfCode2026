@@ -27,4 +27,17 @@ public sealed class OctalServiceTests
         // Assert
         Assert.AreEqual(expectedResult, result);
     }
+
+    [TestMethod]
+    [DataRow("4096", "10000")]
+    public void OctalReplace_SpecificInput_ExpectedResult(string input, string expectedResult)
+    {
+        // Arrange
+
+        // Act
+        var result = OctalService.OctalReplace(input);
+
+        // Assert
+        Assert.AreEqual(expectedResult, result);
+    }
 }
