@@ -39,13 +39,29 @@ public class Location
         var upperFlowCode = FlowCode.Unknown;
         var lowerFlowCode = FlowCode.Unknown;
 
-        if (leftFlowCode == FlowCode.Obstructed && upperFlowCode == FlowCode.Obstructed )
+        if (leftFlowCode == FlowCode.Obstructed && upperFlowCode == FlowCode.Obstructed || rightFlowCode == FlowCode.Flow && lowerFlowCode == FlowCode.Flow)
         {
             UpdateTileCode(TileCode.CornerTraceF);
         }
-        if (leftFlowCode == FlowCode.Obstructed && lowerFlowCode == FlowCode.Obstructed)
+        if (leftFlowCode == FlowCode.Obstructed && lowerFlowCode == FlowCode.Obstructed || rightFlowCode == FlowCode.Flow && upperFlowCode == FlowCode.Flow)
         {
             UpdateTileCode(TileCode.CornerTraceL);
+        }
+        if (rightFlowCode == FlowCode.Obstructed && upperFlowCode == FlowCode.Obstructed || leftFlowCode == FlowCode.Flow && lowerFlowCode == FlowCode.Flow)
+        {
+            UpdateTileCode(TileCode.CornerTrace7);
+        }
+        if (rightFlowCode == FlowCode.Obstructed && lowerFlowCode == FlowCode.Obstructed || leftFlowCode == FlowCode.Flow && upperFlowCode == FlowCode.Flow)
+        {
+            UpdateTileCode(TileCode.CornerTraceJ);
+        }
+        if (leftFlowCode == FlowCode.Flow && rightFlowCode == FlowCode.Flow)
+        {
+            UpdateTileCode(TileCode.HorizontalTrace);
+        }
+        if (upperFlowCode == FlowCode.Flow && lowerFlowCode == FlowCode.Flow)
+        {
+            UpdateTileCode(TileCode.VerticalTrace);
         }
     }
 
