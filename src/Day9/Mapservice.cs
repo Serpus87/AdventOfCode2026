@@ -29,7 +29,7 @@ public static class Mapservice
     public static void Resolve(List<Location> locations)
     {
         var locationsResolvedCount = locations.Count(x => x.TileCode != TileCode.Damaged); ;
-        var locationsResolvedLastRound = locations.Count(x => x.TileCode != TileCode.Damaged);
+        var locationsResolvedLastRound = 0;
 
         while (locationsResolvedCount != locationsResolvedLastRound) 
         {

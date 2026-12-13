@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Numerics;
 using System.Reflection;
+using System.Security.Cryptography;
 using System.Security.Principal;
 using System.Text;
 
@@ -19,6 +20,7 @@ public static class Day9
     {
         // read file
         var input = Shared.InputReader.GetCharStructFromFile($"Day9\\PuzzleInput.txt");
+        //var input = Shared.InputReader.GetCharStructFromFile($"Day9\\Examples\\Example4.txt");
 
         var part1Solution = Part1.GetSolution(input);
 
