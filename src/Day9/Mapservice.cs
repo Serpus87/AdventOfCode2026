@@ -43,4 +43,9 @@ public static class Mapservice
             locationsResolvedCount = locations.Count(x => x.TileCode != TileCode.Damaged);
         }
     }
+
+    internal static void Repair(List<Location> locations)
+    {
+        throw new NotImplementedException();
+    }
 }
