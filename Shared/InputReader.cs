@@ -16,9 +16,15 @@ public static class InputReader
         return integers;
     }
 
-    public static List<string> GetListStringFromFile(int dayNumber, string fileName)
+    public static List<string> GetListOfStringFromFile(int dayNumber, string fileName)
     {
-        var lines = File.ReadAllLines($"Day{dayNumber}\\{fileName}");
+        var path = $"Day{dayNumber}\\{fileName}";
+        return GetListOfStringFromFile(path);
+    }
+
+    public static List<string> GetListOfStringFromFile(string path)
+    {
+        var lines = File.ReadAllLines(path);
 
         var strings = new List<string>();
 
