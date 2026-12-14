@@ -7,10 +7,16 @@ namespace AdventOfCode2026.Day10;
 
 public static class Part1
 {
-    public static int GetSolution(List<string> input) 
+    public static ulong GetSolution(List<string> input) 
     {
         var maps = MapService.GetMaps(input);
 
-        return 0;
+        var solution = 1ul;
+        foreach (var map in maps) 
+        {
+            solution *= MapService.GetShortestJourneyLengths(map);
+        }
+
+        return solution;
     }
 }
