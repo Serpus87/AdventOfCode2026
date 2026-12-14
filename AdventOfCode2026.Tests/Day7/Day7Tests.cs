@@ -14,7 +14,7 @@ public sealed class Day7Tests
     {
         // Arrange
         var expectedResult = "10185,13797";
-        var input = InputReader.GetListStringFromFile(DayNumber, FileName);
+        var input = InputReader.GetListOfStringFromFile(DayNumber, FileName);
 
         // Act
         var solution = Part1.GetSolution(input);

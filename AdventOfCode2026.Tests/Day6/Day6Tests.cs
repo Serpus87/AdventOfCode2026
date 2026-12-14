@@ -14,7 +14,7 @@ public sealed class Day6Tests
     {
         // Arrange
         var expectedResult = 6;
-        var input = Shared.InputReader.GetListStringFromFile(DayNumber, FileName);
+        var input = Shared.InputReader.GetListOfStringFromFile(DayNumber, FileName);
 
         // Act
         var solution = Part1.GetSolution(input);
@@ -28,7 +28,7 @@ public sealed class Day6Tests
     {
         // Arrange
         var expectedResult = "12,22";
-        var input = Shared.InputReader.GetListStringFromFile(DayNumber, FileName);
+        var input = Shared.InputReader.GetListOfStringFromFile(DayNumber, FileName);
 
         var requirements = new List<NodeRequirement>
         {

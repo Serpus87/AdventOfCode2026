@@ -18,7 +18,7 @@ public sealed class Day4Tests
     public void Part1GetSolution_ExamplePerLine_ExpectedResult(int lineNumber, int expectedResult)
     {
         // Arrange
-        var fullExampleInput = Shared.InputReader.GetListStringFromFile(DayNumber, FileName);
+        var fullExampleInput = Shared.InputReader.GetListOfStringFromFile(DayNumber, FileName);
         var testInput = new List<string> { fullExampleInput[lineNumber] };
 
         // Act
@@ -33,7 +33,7 @@ public sealed class Day4Tests
     {
         // Arrange
         var expectedResult = 16;
-        var input = Shared.InputReader.GetListStringFromFile(DayNumber, FileName);
+        var input = Shared.InputReader.GetListOfStringFromFile(DayNumber, FileName);
 
         // Act
         var solution = Part1.GetSolution(input);
@@ -47,7 +47,7 @@ public sealed class Day4Tests
     {
         // Arrange
         var expectedResult = 16;
-        var input = Shared.InputReader.GetListStringFromFile(DayNumber, "Example2.txt");
+        var input = Shared.InputReader.GetListOfStringFromFile(DayNumber, "Example2.txt");
 
         // Act
         var solution = Part2.GetSolution(input);

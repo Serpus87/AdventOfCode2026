@@ -7,7 +7,7 @@ namespace AdventOfCode2026.Day10;
 
 public static class Part2
 {
-    public static int GetSolution()
+    public static ulong GetSolution(List<string> input)
     {
         return 0;
     }

@@ -13,7 +13,7 @@ public sealed class Day8Tests
     {
         // Arrange
         var expectedResult = "dceacbed";
-        var input = Shared.InputReader.GetListStringFromFile(DayNumber, FileName);
+        var input = Shared.InputReader.GetListOfStringFromFile(DayNumber, FileName);
 
         // Act
         var solution = Part1.GetSolution(input);
@@ -27,7 +27,7 @@ public sealed class Day8Tests
     {
         // Arrange
         var expectedResult = "dceacbed";
-        var input = Shared.InputReader.GetListStringFromFile(DayNumber, FileName);
+        var input = Shared.InputReader.GetListOfStringFromFile(DayNumber, FileName);
         var correction = 0ul;
 
         // Act
@@ -42,7 +42,7 @@ public sealed class Day8Tests
     {
         // Arrange
         var expectedResult = "edebcaac";
-        var input = Shared.InputReader.GetListStringFromFile(DayNumber, FileName);
+        var input = Shared.InputReader.GetListOfStringFromFile(DayNumber, FileName);
         var correction = 100000000000000ul;
 
         // Act
