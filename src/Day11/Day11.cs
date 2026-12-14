@@ -1,6 +1,7 @@
 ﻿using AdventOfCode2026.Day1;
 using AdventOfCode2026.Day5;
 using AdventOfCode2026.Day7;
+using AdventOfCode2026.Day9;
 using Microsoft.VisualBasic;
 using System;
 using System.Collections;
@@ -59,7 +60,8 @@ namespace AdventOfCode2026.Day11;
 /// acc = acc + -1 if acc< 2384
 /// acc = 4769 - acc if acc< 2385
 /// acc = acc + -359
-/// To run the program, initialize the accumulator to the item number of the item you would like to locate, 2026. Then, execute each instruction from top to bottom.Afterward, the accumulator will contain the ID of the location where that item is stored.
+/// To run the program, initialize the accumulator to the item number of the item you would like to locate, 2026. Then, execute each instruction from top to bottom.Afterward, the accumulator will contain 
+/// the ID of the location where that item is stored.
 /// 
 /// In the above example, running the logistics software on item number 2026 produces a location ID of 3545.
 /// 
@@ -67,9 +69,30 @@ namespace AdventOfCode2026.Day11;
 /// 
 /// To begin, get your puzzle input.
 /// 
+/// Your puzzle answer was 13916630.
+
+/// The first half of this puzzle is complete! It provides one gold star: *
+/// 
+/// --- Part Two ---
+/// You and the other Elves head over to the location you identified.However, instead of finding the official North Pole hard copy of pi, you only find a book titled "Warehouse Logistics Software Operation Manual".
+/// 
+/// According to the manual, someone misremembered what the logistics software actually does.Rather than taking an item number and returning its location ID, the logistics software actually takes a location ID and 
+/// returns the item number of the item stored there.
+/// 
+/// Location IDs are integers, but are otherwise unconstrained; they can even be negative! The Elves need the complete hard copy of pi and can't afford to miss any pieces, so you need to figure out every location 
+/// ID which produces the item number of the hard copy, 2026.
+/// 
+/// In the above example, there are exactly 40 location IDs which produce item number 2026:
+/// 
+/// 412, 415, 416, 421, 422, 423, 424, 429, 430, 433, 438, 441, 442, 447,
+/// 448, 449, 450, 455, 456, 459, 460, 463, 464, 469, 470, 471, 472, 477,
+/// 478, 481, 486, 489, 490, 495, 496, 497, 498, 503, 504, 507
+/// How many location IDs produce item number 2026?
+/// 
 /// Answer: 
+///  
 /// 
-/// 
+/// Although it hasn't changed, you can still get your puzzle input.
 /// 
 /// You can also[Share] this puzzle.
 /// </summary>

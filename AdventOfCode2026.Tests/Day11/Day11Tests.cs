@@ -13,7 +13,7 @@ public sealed class Day11Tests
     {
         // Arrange
         var input = Shared.InputReader.GetListOfStringFromFile(DayNumber, FileName);
-        var expectedResult = 3545;
+        var expectedResult = 3545L;
 
         // Act
         var solution = Part1.GetSolution(input);

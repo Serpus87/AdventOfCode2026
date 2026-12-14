@@ -7,8 +7,15 @@ namespace AdventOfCode2026.Day11;
 
 public static class Part1
 {
-    public static int GetSolution(List<string> input) 
+    public static long GetSolution(List<string> input)
     {
-        return 0;
+        var accumulator = 2026L;
+        foreach (var line in input)
+        {
+            var instruction = new Instruction(line);
+            accumulator = instruction.Apply(accumulator);
+        }
+
+        return accumulator;
     }
 }
