@@ -27,10 +27,10 @@ public sealed class Day11Tests
     {
         // Arrange
         var input = Shared.InputReader.GetListOfStringFromFile(DayNumber, FileName);
-        var expectedResult = 0;
+        var expectedResult = 40L;
 
         // Act
-        var solution = Part2.GetSolution(input);
+        var solution = Part2.GetSolutionV2(input);
 
         // Assert
         Assert.AreEqual(expectedResult, solution);

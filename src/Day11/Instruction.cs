@@ -38,6 +38,35 @@ public class Instruction
         return accumulator;
     }
 
+    public List<long> ReverseApply(long accumulator)
+    {
+        var resultAccumulators = new List<long>();
+
+        var doesAccumulatorMeetCondition = IsConditionMet(accumulator);
+        if (!doesAccumulatorMeetCondition)
+        {
+            resultAccumulators.Add(accumulator);
+        }
+
+        long instructionResult;
+        if (Code == InstructionCode.Add)
+        {
+            instructionResult = accumulator - Value;
+        }
+        else
+        {
+            instructionResult = Value - accumulator;
+        }
+
+        var doesInstructionResultMeetCondition = IsConditionMet(instructionResult);
+        if (doesInstructionResultMeetCondition)
+        {
+            resultAccumulators.Add(instructionResult);
+        }
+
+        return resultAccumulators;
+    }
+
     private bool IsConditionMet(long accumulator)
     {
         if (Condition == null)

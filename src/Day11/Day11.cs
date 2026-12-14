@@ -102,12 +102,13 @@ public static class Day11
     {
         // read file
         var input = Shared.InputReader.GetListOfStringFromFile(11, "PuzzleInput.txt");
+        //var input = Shared.InputReader.GetListOfStringFromFile(11, "Example.txt");
 
         var part1Solution = Part1.GetSolution(input);
 
         Console.WriteLine($"Day 11 - Part 1 - Solution: {part1Solution}");
 
-        var part2Solution = Part2.GetSolution(input);
+        var part2Solution = Part2.GetSolutionV2(input);
 
         Console.WriteLine($"Day 11 - Part 2 - Solution: {part2Solution}");
     }
