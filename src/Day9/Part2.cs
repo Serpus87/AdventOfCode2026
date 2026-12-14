@@ -7,8 +7,21 @@ namespace AdventOfCode2026.Day9;
 
 public static class Part2
 {
-    public static int GetSolution()
+    public static ulong GetSolution(char[,] map)
     {
-        return 0;
+        var locations = Mapservice.GetLocations(map);
+        Mapservice.Resolve(locations);
+        Mapservice.Repair(locations);
+
+        var solution = 0ul;
+
+        foreach (var location in locations)
+        {
+            solution += location.Cost;
+        }
+
+        //Print(map, locations);
+
+        return solution;
     }
 }
