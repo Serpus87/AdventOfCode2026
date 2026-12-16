@@ -23,7 +23,7 @@ public sealed class Day11Tests
     }
 
     [TestMethod]
-    public void Part2GetSolution_Example_ExpectedResult()
+    public void Part2GetSolutionV2_Example_ExpectedResult()
     {
         // Arrange
         var input = Shared.InputReader.GetListOfStringFromFile(DayNumber, FileName);
@@ -31,6 +31,62 @@ public sealed class Day11Tests
 
         // Act
         var solution = Part2.GetSolutionV2(input);
+
+        // Assert
+        Assert.AreEqual(expectedResult, solution);
+    }
+
+    [TestMethod]
+    public void Part2GetSolutionV3_Example_ExpectedResult()
+    {
+        // Arrange
+        var input = Shared.InputReader.GetListOfStringFromFile(DayNumber, FileName);
+        var expectedResult = 40L;
+
+        // Act
+        var solution = Part2.GetSolutionV3(input);
+
+        // Assert
+        Assert.AreEqual(expectedResult, solution);
+    }
+
+    [TestMethod]
+    public void Part2GetSolutionV4_Example_ExpectedResult()
+    {
+        // Arrange
+        var input = Shared.InputReader.GetListOfStringFromFile(DayNumber, FileName);
+        var expectedResult = 40L;
+
+        // Act
+        var solution = Part2.GetSolutionV4(input);
+
+        // Assert
+        Assert.AreEqual(expectedResult, solution);
+    }
+
+    [TestMethod]
+    public void Part2GetSolutionV5_Example_ExpectedResult()
+    {
+        // Arrange
+        var input = Shared.InputReader.GetListOfStringFromFile(DayNumber, FileName);
+        var expectedResult = 40L;
+
+        // Act
+        var solution = Part2.GetSolutionV5(input);
+
+        // Assert
+        Assert.AreEqual(expectedResult, solution);
+    }
+
+    [TestMethod]
+    public void Part2GetSolutionV6_Example_ExpectedResult()
+    {
+        // Arrange
+        var input = Shared.InputReader.GetListOfStringFromFile(DayNumber, FileName);
+        var expectedResult = 40L;
+
+        // Act
+        var solution = Part2.GetSolutionV6(input);
 
         // Assert
         Assert.AreEqual(expectedResult, solution);

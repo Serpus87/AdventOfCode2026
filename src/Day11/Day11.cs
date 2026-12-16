@@ -89,7 +89,7 @@ namespace AdventOfCode2026.Day11;
 /// 478, 481, 486, 489, 490, 495, 496, 497, 498, 503, 504, 507
 /// How many location IDs produce item number 2026?
 /// 
-/// Answer: 
+/// Answer: 4073067650 // too low
 ///  
 /// 
 /// Although it hasn't changed, you can still get your puzzle input.
@@ -108,7 +108,7 @@ public static class Day11
 
         Console.WriteLine($"Day 11 - Part 1 - Solution: {part1Solution}");
 
-        var part2Solution = Part2.GetSolutionV2(input);
+        var part2Solution = Part2.GetSolution(input);
 
         Console.WriteLine($"Day 11 - Part 2 - Solution: {part2Solution}");
     }
